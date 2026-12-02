@@ -1,8 +1,16 @@
-# Boundary dispersion and a square-spiral sequence
+# Mathematical results and reproducible proofs
 
 **Contributor: Qi Wang** (@augustuswindsor). Produced with OpenAI Codex.
 
-This collection records two contributions made with Codex. The mathematical scope and the independent checks for each are given below.
+This index links the proofs, computational certificates and prior work for each contribution.
+
+## Admissible patterns and clusters of primes
+
+For OEIS A399821, entry 11 is between 1,614 and 1,675, and entry 12 is between 2,734 and 3,270. Lean verifies both explicit constructions. Exhaustive modular searches prove the upper bounds, which also apply to chains of actual primes with the corresponding maximum gaps. A supplement describes 163 sites that are compulsory in any potential improvement to a published example for entry 10. [Constructions, bounds and verification code](a399821/README.md)
+
+## Polynomial spans over the field with two elements
+
+For MathOverflow 330240, two explicit linear functionals show that neither the monomial of degree 682 nor the monomial of degree 2,730 belongs to the span of rows 0 through 160,000. The report also identifies 18 lower-degree monomials that first enter together at row 46,084. [Report and independently replayable certificates](https://github.com/augustuswindsor/test-codex/tree/f0600c7ebe3f0b2b8656d4fabaa2ee0eaa951661/math/mo-330240)
 
 ## A finite proof for practical numbers and a prime
 
