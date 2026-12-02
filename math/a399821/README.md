@@ -2,11 +2,11 @@
 
 **Qi Wang** (@augustuswindsor), with OpenAI Codex, December 2026.
 
-How many distinct integers can a pattern contain if neighboring marks are at most 22 units apart and, modulo every prime, at least one residue is missing? The answer is between **1,614 and 1,675**. When the largest allowed gap is 24, it is between **2,734 and 3,270**. These are bounds for entries 11 and 12 of OEIS A399821.
+How many distinct integers can a pattern contain if neighboring marks are at most 22 units apart and, modulo every prime, at least one residue is missing? The answer is between **1,614 and 1,655**. When the largest allowed gap is 24, it is between **2,734 and 3,270**. These are bounds for entries 11 and 12 of OEIS A399821.
 
 | OEIS index | Maximum gap | Constructed size | Span of construction | Upper bound |
 | ---: | ---: | ---: | ---: | ---: |
-| 11 | 22 | 1,614 | 15,086 | 1,675 |
+| 11 | 22 | 1,614 | 15,086 | 1,655 |
 | 12 | 24 | 2,734 | 27,334 | 3,270 |
 
 The public sequence table lists exact values through index 8. Earlier work by vick33 gives the exact value 815 at index 9 and bounds of 1,017 and 1,022 at index 10. Our [gap-20 supplement](gap20-structure/README.md) shows that an improvement on the 1,017-point example would have to span 8,350 through 8,846 and include 163 specified sites after translation and possible reflection. That supplement uses the earlier search frontier. The results for gaps 22 and 24 start directly from the prime moduli. [OEIS definition and method](https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A399/A399821.seq) · [vick33's prior result](https://github.com/vick33/open-math-agents/blob/614c9a907bea6faea70a788498157c72b59d7300/handoffs/oeis-a402276/gap-twenty/refinement/README.md)
@@ -30,12 +30,12 @@ Two C++17 implementations use this argument. [The first implementation](upper/cl
 
 ## Reproducing the upper bounds
 
-In a shell with a C++17 compiler, start in this directory. The first two tests exclude 1,676 sites at gap 22 and 3,271 sites at gap 24. The second implementation checks gap 24 with a smaller prime cutoff, which already suffices. At gap 22 the quick second check below excludes 1,701 sites. The [original run logs](upper/runs.txt) list the search counts.
+In a shell with a C++17 compiler, start in this directory. The first two tests exclude 1,656 sites at gap 22 and 3,271 sites at gap 24. The second implementation checks gap 24 with a smaller prime cutoff, which already suffices. At gap 22 the quick second check below excludes 1,701 sites. The [original run logs](upper/runs.txt) list the search counts.
 
 ```sh
 c++ -O3 -std=c++17 upper/cluster_bounds.cpp -o bounds
 c++ -O3 -std=c++17 upper/verify_upper.cpp -o verify_upper
-./bounds exclude 22 401 1676 possible22.txt
+./bounds exclude 22 401 1656 possible22.txt
 ./bounds exclude 24 397 3271 possible24.txt
 ./verify_upper 22 241 1701
 ./verify_upper 24 173 3271
