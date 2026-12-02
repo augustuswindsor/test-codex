@@ -4,6 +4,10 @@
 
 This collection records two contributions made with Codex. The mathematical scope and the independent checks for each are given below.
 
+## A finite proof for practical numbers and a prime
+
+Every odd integer of the form $2n-1$ for $3\le n\le 3000$ has a representation $p+q$ with $p$ prime and $q,q+2$ both practical. An explicit collection of 19 values of $q$ suffices. The complete finite proof was checked by Lean 4.33.1. [Proof, independent verifier and receipts](a208243/README.md)
+
 ## Points on the boundary of a polygon
 
 For a unit equilateral triangle and any integer $n\ge 2$, the largest attainable minimum pairwise distance is $1/\lceil n/3\rceil$. For example, seven points can attain distance $1/3$, and every placement of seven points has a pair at distance at most $1/3$. The Lean source proves both assertions for all $n$; it also identifies the squared distance used in the proof with squared Euclidean distance in Cartesian coordinates.

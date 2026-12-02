@@ -1,0 +1,53 @@
+{
+  "http_status": 200,
+  "reply": {
+    "authoritative": false,
+    "service": "axle",
+    "environment": "lean-4.33.1",
+    "exact": true,
+    "note": null,
+    "mode": "check",
+    "lint": [],
+    "inlined_defs": [],
+    "okay": true,
+    "user_error": null,
+    "result": {
+      "failed_declarations": [],
+      "lean_messages": {
+        "errors": [],
+        "infos": [
+          "-:507:0-507:6: info: 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+        ],
+        "warnings": []
+      },
+      "okay": true,
+      "timings": {
+        "parse_ms": 9171,
+        "total_ms": 9186
+      },
+      "tool_messages": {
+        "errors": [],
+        "infos": [],
+        "warnings": []
+      },
+      "info": {
+        "request_id": "980c21f1-d4ce-47f3-a771-8a6e334e10ff",
+        "environment": "lean-4.33.1",
+        "total_request_time_ms": 9301,
+        "queue_time_ms": 5,
+        "execution_time_ms": 9295,
+        "cached_response": false,
+        "_executor_commit_sha": "9bb0b620f29353c4d3874e5a25415dfc1c62275f",
+        "_executor_docker_image_id": "sha256:7b9aa64c6ce8490741880066c944aa4e663bfbe0943c3c6b0f722b846774ed73",
+        "_executor_artifact_sha256": "769f1e50f24daebff240516f2b26573b3f2c02f0d6a039e766dab0dbff9a3cd6",
+        "environment_wait_time_us": 8,
+        "environment_total_time_us": 9290374,
+        "environment_pool_size": 64,
+        "_predicted_warmness": "warm",
+        "_actual_env_warm_state": "warm"
+      }
+    },
+    "dropped_warnings": [],
+    "log_id": "01M8WGEXG02194QFJJ4ZF04KYX"
+  }
+}
