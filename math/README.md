@@ -4,6 +4,8 @@
 
 This index links the proofs, computational certificates and prior work for each contribution.
 
+[中文成果摘要](成果摘要.md)
+
 ## Admissible patterns and clusters of primes
 
 For OEIS A399821, entry 11 is between 1,614 and 1,655, and entry 12 is between 2,739 and 3,080. Lean verifies both explicit constructions. Exhaustive modular searches prove the upper bounds, which also apply to chains of actual primes with the corresponding maximum gaps. A supplement describes 163 sites that are compulsory in any potential improvement to a published example for entry 10. [Constructions, bounds and verification code](a399821/README.md)
