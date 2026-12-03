@@ -8,6 +8,8 @@
 | 6 × 7 | **36** | 8 openings give 33, 26 give 34, 29 give 35, and 8 give 36 |
 | 5 × 7 | **28** | 8 openings give 24, 4 give 25, 20 give 26, and 26 give 28 |
 
+The 6 × 7 value of **36** also has a complete Lean strategy proof. It checks 915,677 positions and covers all 71 opening edges. [Proof and reproduction package](formal-6x7/README.md)
+
 ## Formal solution of the 6 × 6 problem
 
 Lean 4.33.1 checked the exact registered theorem `OMA.S_mo_244949.main : gameValue 6 6 = 31`. From a corner the snake can force 31 edges. From every opening the hunter can prevent a 32nd edge. A C++ program supplies candidate strategies. The Lean proof checks all required replies, the legality of each move, and the reduction of the possible openings to nine representatives. Its lower and upper bounds verify 21,890 and 21,008 positions respectively. The proof's three standard axioms are listed in the receipt. The 6 × 6 strategy certificates were developed with GPT‑6.2 Sol (XHigh). [Lean proof](formal-6x6/MO244949.lean) · [AXLE receipt](formal-6x6/axle-receipt.json) · [Download the reproducible package](formal-6x6/reproduce.zip)
