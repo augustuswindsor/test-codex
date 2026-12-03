@@ -18,7 +18,7 @@ The [submission for the graph](Proof.lean) uses its existing proof below 1,100,0
 
 Write q(x) for the least prime strictly greater than x. Among all 7,711,123,094 integers in the interval, **(q(x)−x)/x reaches its unique maximum at x = 2,010,760**. The maximum is exactly **121/2,010,760**. Equivalently, q(x)/x is at most 2,010,881/2,010,760, with equality only at the first integer.
 
-For every later x a chain of primes certifies the stronger strict inequality 16,618p < 16,619x. This implies the strict rational bound by multiplication, since 121 × 16,618 = 2,010,778 > 2,010,760. The endpoint proof identifies the first prime and rules out every smaller candidate. The three chain sections use 54,887, 51,791 and 32,371 witnesses. The standalone Lean 4.33.1 theorem checks both the bound and the equality case. An independent segmented sieve gives the same extremal ratio. [Complete Lean proof](RelativePrimeGaps.lean) · [Verification receipt](relative-verification.json)
+For every later x a chain of primes certifies the stronger strict inequality 16,618p < 16,619x. This implies the strict rational bound by multiplication, since 121 × 16,618 = 2,010,778 > 2,010,760. The endpoint proof identifies the first prime and rules out every smaller candidate. The three chain sections use 54,887, 51,791 and 32,371 witnesses. The standalone Lean 4.33.1 theorem checks both the bound and the equality case. An independent segmented sieve gives the same extremal ratio. [Complete Lean proof](RelativePrimeGaps.lean) · [Verification receipt](relative-verification.json) · [Public research note at Left to Solve](https://lefttosolve.com/api/desk/board?problem=Erdos849.erdos_849&since=1066419)
 
 ## Independent computations
 
@@ -44,3 +44,5 @@ Open Proof Network independently replayed the complete endpoint theorem on its p
 ```sh
 python verify_attestation.py endpoint-signed-precheck.json EndpointGraphProof.lean service-key.pub
 ```
+
+The merged endpoint proof received the project's official gate signature. The signed record contains the exact SHA-256 of the proof and the merge commit, and the contribution ledger records an active proof entry for augustuswindsor. The Ed25519 signature was verified with the project's gate public key. [Official signed certificate](https://github.com/thisisanameforsure/open_proof_network_graph/blob/5cad91aed7dfdb4ccf816a9c303984ab0dd02bdf/attestations/002786.json) · [Official ledger](https://github.com/thisisanameforsure/open_proof_network_graph/blob/5cad91aed7dfdb4ccf816a9c303984ab0dd02bdf/ledger/augustuswindsor.json) · [Archived certificate](endpoint-gate-attestation.json) · [Gate public key](gate-key.pub)

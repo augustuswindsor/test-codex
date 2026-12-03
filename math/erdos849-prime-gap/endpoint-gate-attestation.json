@@ -1,0 +1,119 @@
+{
+  "artifact_hash": "5eca39ade47fe9b2b94027333503ebb2d1ba8f57dd7d245877cc2bc678d9c94b",
+  "automation": {
+    "framework": "OpenAI Codex",
+    "method": "agent",
+    "models": [
+      "gpt-6.2-astra"
+    ]
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "85a024ee60a821412a7cddfa8187e63116ccca3019bbffde229bfdcb5a873ac9",
+  "graph_commit": "10926820582d830942e8df1ae9b96b7df22f86cf",
+  "graph_id": "erdos-849",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "10926820582d830942e8df1ae9b96b7df22f86cf",
+  "model_and_tooling": "undeclared",
+  "network_commit": "029533477f5ee7027443934bd2b0cf9609a3f947",
+  "node_id": "spec-e9e04a42",
+  "precheck_attestation": {
+    "hash": "8c557befa05a2d150a9726d0ab38bfa881df15ffc7107f7b82e885d9fda74255",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v8",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-03T08:17:55Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQCNA5yOlB9KyPFv3BtMIjmR6Lzoo/DRy2ndwBNQTIqplo1BqZm\nfjgAhvsZdcW43U54zeJonYHC3boMKZmWQFFwk=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "6f9a524476b1f407aa08207795541f5f3c22bd9c0796892e0f06d31ebc2a664b",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": null,
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": null,
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-acknowledged",
+        "details": {
+          "acknowledged": [
+            {
+              "checker": "off-by-one-range",
+              "justification": "The finite graph statement asks for a prime strictly after x. Here x is its inclusive lower endpoint 2010760, so equality is deliberately excluded.",
+              "location": "2010760 < p"
+            },
+            {
+              "checker": "off-by-one-range",
+              "justification": "The best integer coefficient is attained. The next prime is 2010881, whose gap 121 satisfies 16617 times 121 < 2010760 and 16618 times 121 > 2010760.",
+              "location": "c ≤ 16617"
+            }
+          ]
+        },
+        "message": "2 hazard finding(s) acknowledged in META.yaml"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": null,
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "augustuswindsor",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": null,
+    "model": null
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}

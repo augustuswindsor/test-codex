@@ -1,0 +1,53 @@
+{
+  "entries": [
+    {
+      "artifact": "Statement.lean",
+      "automation": null,
+      "date": "2026-12-03T07:32:53Z",
+      "line": "statement",
+      "merge_commit": "c221c848bbfb1d20ddf5cf587d9cb8f6e99065e9",
+      "node": "spec-e9e04a42",
+      "status": "active",
+      "target": "erdos-849",
+      "tooling": "OpenAI Codex (gpt-6.2-astra), contributor Qi Wang"
+    },
+    {
+      "artifact": "attempts/20261203T063856Z-augustuswindsor-partial.lean",
+      "automation": {
+        "framework": "OpenAI Codex",
+        "method": "agent",
+        "models": [
+          "gpt-6.2-sol",
+          "gpt-6.2-astra"
+        ],
+        "tool_setup": "Qi Wang (@augustuswindsor) used OpenAI Codex. GPT-6.2 Sol developed the explicit odd-cycle construction, counting argument, and Lean formalization. GPT-6.2 Astra reviewed the theorem and its remaining hypothesis, checked the verification receipts, and completed the official submission."
+      },
+      "date": "2026-12-03T07:22:14Z",
+      "line": "proof",
+      "merge_commit": "1a2e4048ef95a9ea627c30a4231475f0105032ff",
+      "node": "erdos-883--h1--h1--h1--h1",
+      "status": "active",
+      "target": "erdos-883",
+      "tooling": "gpt-6.2-sol and gpt-6.2-astra OpenAI Codex"
+    },
+    {
+      "artifact": "Proof.lean",
+      "automation": {
+        "framework": "OpenAI Codex",
+        "method": "agent",
+        "models": [
+          "gpt-6.2-astra"
+        ]
+      },
+      "date": "2026-12-03T08:14:07Z",
+      "line": "proof",
+      "merge_commit": "10926820582d830942e8df1ae9b96b7df22f86cf",
+      "node": "spec-e9e04a42",
+      "status": "active",
+      "target": "erdos-849",
+      "tooling": "undeclared"
+    }
+  ],
+  "identity": "augustuswindsor",
+  "schema": "ledger/v2"
+}
