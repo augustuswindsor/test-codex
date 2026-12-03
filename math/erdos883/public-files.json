@@ -1,0 +1,28 @@
+{
+  "pr": 2777,
+  "head": "a06ccfdd95e01d8bdc84a772e3f6466b73c3fe4e",
+  "files": [
+    {
+      "path": "targets/erdos-883/nodes/erdos-883--h1--h1--h1--h1/attempts/20261203T063856Z-augustuswindsor-partial.lean",
+      "url": "https://raw.githubusercontent.com/thisisanameforsure/open_proof_network_graph/a06ccfdd95e01d8bdc84a772e3f6466b73c3fe4e/targets/erdos-883/nodes/erdos-883--h1--h1--h1--h1/attempts/20261203T063856Z-augustuswindsor-partial.lean",
+      "http": 200,
+      "matches_submitted_bytes": true,
+      "sha256": "5becedb8cdaaee2c1375a4e7cb51b4150342a7bfddb0ed5f2bbd995de35cf474",
+      "bytes": 10578
+    },
+    {
+      "path": "targets/erdos-883/nodes/erdos-883--h1--h1--h1--h1/attempts/20261203T063856Z-augustuswindsor-partial.1.witness",
+      "url": "https://raw.githubusercontent.com/thisisanameforsure/open_proof_network_graph/a06ccfdd95e01d8bdc84a772e3f6466b73c3fe4e/targets/erdos-883/nodes/erdos-883--h1--h1--h1--h1/attempts/20261203T063856Z-augustuswindsor-partial.1.witness",
+      "http": 200,
+      "matches_submitted_bytes": true,
+      "sha256": "02e1c1e3df0dec764a56afb4dfd7841abda8c0c63ee287c98990b324ce0a2045",
+      "bytes": 466
+    }
+  ],
+  "submission": "01M8XAHX78X9ZJEVTYT742TM34",
+  "public_identity": "augustuswindsor",
+  "models": [
+    "gpt-6.2-sol",
+    "gpt-6.2-astra"
+  ]
+}

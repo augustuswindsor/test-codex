@@ -1,0 +1,42 @@
+{
+  "http_status": 200,
+  "source_sha256": "9c7d3fddaeb3dcc81ff8858bef760755756bcb01fefd3123200b07a522ec5f09",
+  "matches_source_ignoring_trailing_whitespace": true,
+  "reply": {
+    "content": "import Mathlib\n\nprivate def tests : List ℕ → ℕ → Bool\n  | [], _ => true\n  | d :: ds, a => decide (1 < d ∧ d < a ∧ d ∣ a) && tests ds (a + 1)\n\nprivate theorem tests_sound (ds : List ℕ) :\n    ∀ a, tests ds a = true → ∀ n, a ≤ n → n < a + ds.length → ¬ n.Prime := by\n  induction ds with\n  | nil =>\n    intro a _ n ha hb\n    simp only [List.length_nil, Nat.add_zero] at hb\n    omega\n  | cons d ds ih =>\n    intro a h n ha hb hp\n    simp only [tests, Bool.and_eq_true, decide_eq_true_eq] at h\n    obtain ⟨⟨hd, hda, hdvd⟩, tail⟩ := h\n    by_cases heq : n = a\n    · subst n\n      rcases (Nat.dvd_prime hp).mp hdvd with h | h <;> omega\n    · simp only [List.length_cons] at hb\n      exact ih (a + 1) tail n (by omega) (by omega) hp\n\nprivate def f0 : List ℕ := [251, 2, 41, 2, 3, 2, 11, 2, 1103, 2, 3, 2, 29, 2, 5]\nprivate theorem composite0 (n : ℕ) (lo : 2010761 ≤ n) (hi : n < 2010776) : ¬ n.Prime := by\n  apply tests_sound f0 2010761 (by decide +kernel) n lo\n  have length : f0.length = 15 := by decide +kernel\n  omega\n\nprivate def f1 : List ℕ := [2, 3, 2, 59, 2, 419, 2, 3, 2, 5, 2, 79, 2, 3, 2]\nprivate theorem composite1 (n : ℕ) (lo : 2010776 ≤ n) (hi : n < 2010791) : ¬ n.Prime := by\n  apply tests_sound f1 2010776 (by decide +kernel) n lo\n  have length : f1.length = 15 := by decide +kernel\n  omega\n\nprivate def f2 : List ℕ := [71, 2, 367, 2, 3, 2, 1151, 2, 7, 2, 3, 2, 617, 2, 5]\nprivate theorem composite2 (n : ℕ) (lo : 2010791 ≤ n) (hi : n < 2010806) : ¬ n.Prime := by\n  apply tests_sound f2 2010791 (by decide +kernel) n lo\n  have length : f2.length = 15 := by decide +kernel\n  omega\n\nprivate def f3 : List ℕ := [2, 3, 2, 43, 2, 11, 2, 3, 2, 5, 2, 641, 2, 3, 2]\nprivate theorem composite3 (n : ℕ) (lo : 2010806 ≤ n) (hi : n < 2010821) : ¬ n.Prime := by\n  apply tests_sound f3 2010806 (by decide +kernel) n lo\n  have length : f3.length = 15 := by decide +kernel\n  omega\n\nprivate def f4 : List ℕ := [23, 2, 487, 2, 3, 2, 7, 2, 887, 2, 3, 2, 11, 2, 5]\nprivate theorem composite4 (n : ℕ) (lo : 2010821 ≤ n) (hi : n < 2010836) : ¬ n.Prime := by\n  apply tests_sound f4 2010821 (by decide +kernel) n lo\n  have length : f4.length = 15 := by decide +kernel\n  omega\n\nprivate def f5 : List ℕ := [2, 3, 2, 37, 2, 7, 2, 3, 2, 5, 2, 167, 2, 3, 2]\nprivate theorem composite5 (n : ℕ) (lo : 2010836 ≤ n) (hi : n < 2010851) : ¬ n.Prime := by\n  apply tests_sound f5 2010836 (by decide +kernel) n lo\n  have length : f5.length = 15 := by decide +kernel\n  omega\n\nprivate def f6 : List ℕ := [107, 2, 13, 2, 3, 2, 1367, 2, 293, 2, 3, 2, 593, 2, 5]\nprivate theorem composite6 (n : ℕ) (lo : 2010851 ≤ n) (hi : n < 2010866) : ¬ n.Prime := by\n  apply tests_sound f6 2010851 (by decide +kernel) n lo\n  have length : f6.length = 15 := by decide +kernel\n  omega\n\nprivate def f7 : List ℕ := [2, 3, 2, 7, 2, 67, 2, 3, 2, 5, 2, 11, 2, 3, 2]\nprivate theorem composite7 (n : ℕ) (lo : 2010866 ≤ n) (hi : n < 2010881) : ¬ n.Prime := by\n  apply tests_sound f7 2010866 (by decide +kernel) n lo\n  have length : f7.length = 15 := by decide +kernel\n  omega\n\n/-- The first integer of the finite prime-gap range for Erdős 849 already determines the largest possible integer coefficient in the relative gap inequality. -/\ntheorem Opn.erdos849_first_gap_coefficient (c : ℕ) :\n    (∃ p : ℕ, Nat.Prime p ∧ 2010760 < p ∧ c * p < (c + 1) * 2010760) ↔ c ≤ 16617 := by\n  constructor\n  · rintro ⟨p,hp,lo,bound⟩\n    have least : 2010881 ≤ p := by\n      by_cases before0 : p < 2010776\n      · exact False.elim (composite0 p (by omega) before0 hp)\n      by_cases before1 : p < 2010791\n      · exact False.elim (composite1 p (by omega) before1 hp)\n      by_cases before2 : p < 2010806\n      · exact False.elim (composite2 p (by omega) before2 hp)\n      by_cases before3 : p < 2010821\n      · exact False.elim (composite3 p (by omega) before3 hp)\n      by_cases before4 : p < 2010836\n      · exact False.elim (composite4 p (by omega) before4 hp)\n      by_cases before5 : p < 2010851\n      · exact False.elim (composite5 p (by omega) before5 hp)\n      by_cases before6 : p < 2010866\n      · exact False.elim (composite6 p (by omega) before6 hp)\n      by_cases before7 : p < 2010881\n      · exact False.elim (composite7 p (by omega) before7 hp)\n      omega\n    have mul := Nat.mul_le_mul_left c least\n    nlinarith\n  · intro h\n    refine ⟨2010881, by norm_num, by decide, ?_⟩\n    omega\n\n#print axioms Opn.erdos849_first_gap_coefficient\n",
+    "failed_declarations": [],
+    "lean_messages": {
+      "errors": [],
+      "infos": [
+        "-:101:0-101:6: info: 'Opn.erdos849_first_gap_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      ],
+      "warnings": []
+    },
+    "okay": true,
+    "timings": {
+      "parse_ms": 385,
+      "total_ms": 392
+    },
+    "tool_messages": {
+      "errors": [],
+      "infos": [],
+      "warnings": []
+    },
+    "info": {
+      "request_id": "52c71135-fbe6-42fc-9f0d-5fd1e0ccf76e",
+      "environment": "lean-4.33.1",
+      "total_request_time_ms": 475,
+      "queue_time_ms": 0,
+      "execution_time_ms": 474,
+      "cached_response": false,
+      "_executor_commit_sha": "2b46c58b63817521af3df0053230341cdb549958",
+      "_executor_docker_image_id": "sha256:31c1fe26e15c5ae670bbce162ae3d54cbe198fcfdca53626b8944ff5fbcae8e4",
+      "_executor_artifact_sha256": "2e1642ce8b9139422d491c33722f87d155a615548c0c64511e78787f4db67142",
+      "environment_wait_time_us": 8,
+      "environment_total_time_us": 472217,
+      "environment_pool_size": 64,
+      "_predicted_warmness": "warm",
+      "_actual_env_warm_state": "warm"
+    }
+  }
+}
