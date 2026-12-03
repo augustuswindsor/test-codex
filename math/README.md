@@ -16,6 +16,14 @@ For MathOverflow 330240, two explicit linear functionals show that neither the m
 
 Every odd integer of the form $2n-1$ for $3\le n\le 3000$ has a representation $p+q$ with $p$ prime and $q,q+2$ both practical. An explicit collection of 19 values of $q$ suffices. The complete finite proof was checked by Lean 4.33.1. [Proof, independent verifier and receipts](a208243/README.md)
 
+Two independent computations extended the tested range to 100,000,000,000. Every index was covered. The sharp uniform cap on the smallest practical summand is 48,544, needed at exactly one index, 58,662,846,743. A separate Lean proof verifies the minimum at that index. [Range computation and formal certificate](a208243/large-range/README.md)
+
+## A four-cycle criterion and a shorter ternary-digit proof
+
+A finite simple graph contains a four-cycle exactly when two different vertices have two different common neighbors. The Lean proof formally verifies the decision criterion stated by Genbox. [Four-cycle criterion](mo-379520/README.md)
+
+For a finite ternary-digit subproblem of Erdős 406, the replacement proof preserves Karataam's doubling scan and decreases the project's proof-length measure from 1,565 to 1,289 characters. [Original credit, comparison and Lean proof](erdos406/README.md)
+
 ## Points on the boundary of a polygon
 
 For a unit equilateral triangle and any integer $n\ge 2$, the largest attainable minimum pairwise distance is $1/\lceil n/3\rceil$. For example, seven points can attain distance $1/3$, and every placement of seven points has a pair at distance at most $1/3$. The Lean source proves both assertions for all $n$; it also identifies the squared distance used in the proof with squared Euclidean distance in Cartesian coordinates.

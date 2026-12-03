@@ -1,0 +1,40 @@
+{
+  "http_status": 200,
+  "source_sha256": "4fb81266ccae84fae2d5b15317b20098c471d9fad3887d27d23f0fd70505c11f",
+  "matches_source_ignoring_trailing_whitespace": true,
+  "reply": {
+    "content": "import Mathlib\n\nnamespace PracticalCutoff\n\ndef IsPractical (m : ℕ) : Prop :=\n  0 < m ∧ ∀ k ≤ ArithmeticFunction.sigma 1 m, ∃ s ⊆ m.divisors, ∑ d ∈ s, d = k\n\ndef smallSum (m : ℕ) : ℕ → ℕ\n  | 0 => 0\n  | b+1 => smallSum m b + if b ∣ m then b else 0\n\ntheorem smallSum_eq (m b : ℕ) :\n    smallSum m b = ∑ d ∈ Finset.range b, if d ∣ m then d else 0 := by\n  induction b with\n  | zero => simp [smallSum]\n  | succ b ih => simp [smallSum, Finset.sum_range_succ, ih]\n\ntheorem missing_sum (m r : ℕ) (hm : 0 < m) (hr : r ≤ m)\n    (hsmall : smallSum m (r+1) < r) : ¬ IsPractical m := by\n  rintro ⟨_, practical⟩\n  have hself : m ∈ m.divisors := Nat.mem_divisors.mpr ⟨dvd_rfl, by omega⟩\n  have htotal : m ≤ ArithmeticFunction.sigma 1 m := by\n    rw [ArithmeticFunction.sigma_one_apply]\n    exact Finset.single_le_sum (fun (d : ℕ) _ => Nat.zero_le d) hself\n  obtain ⟨s, hsub, hsum⟩ := practical r (hr.trans htotal)\n  have hbound : s ⊆ (Finset.range (r+1)).filter (fun d => d ∣ m) := by\n    intro d hd\n    have hs : d ≤ ∑ i ∈ s, i := Finset.single_le_sum (fun (i : ℕ) _ => Nat.zero_le i) hd\n    exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), (Nat.mem_divisors.mp (hsub hd)).1⟩\n  have hle : (∑ d ∈ s, d) ≤ ∑ d ∈ (Finset.range (r+1)).filter (fun i => i ∣ m), d :=\n    Finset.sum_le_sum_of_subset_of_nonneg hbound (fun i _ _ => Nat.zero_le i)\n  rw [Finset.sum_filter] at hle\n  rw [← smallSum_eq] at hle\n  omega\n\ntheorem no_fixed_cutoff (Q bound : ℕ) :\n    ∃ n > bound, ∀ q ≤ Q, ¬Nat.Prime (2*n-1-q) := by\n  let D := 2*Q+3\n  let M := (bound+1)*D.factorial\n  have hF : 0 < D.factorial := Nat.factorial_pos D\n  have hM : bound+1 ≤ M := by\n    dsimp [M]\n    calc\n      bound+1 = (bound+1)*1 := by omega\n      _ ≤ (bound+1)*D.factorial := Nat.mul_le_mul_left _ hF\n  refine ⟨M+Q+2, by omega, ?_⟩\n  intro q hq hp\n  let k := D-q\n  have hkpos : 1 < k := by dsimp [k, D]; omega\n  have hkmax : k ≤ D := Nat.sub_le _ _\n  have hkfac : k ∣ D.factorial := Nat.dvd_factorial (by omega) hkmax\n  have hkM : k ∣ M := dvd_mul_of_dvd_right hkfac _\n  have hdvd : k ∣ 2*M+k := dvd_add (dvd_mul_of_dvd_right hkM _) dvd_rfl\n  have heq : 2*(M+Q+2)-1-q = 2*M+k := by dsimp [k, D]; omega\n  rw [heq] at hp\n  rcases (Nat.dvd_prime hp).mp hdvd with hk | hk <;> omega\n\nend PracticalCutoff\n",
+    "failed_declarations": [],
+    "lean_messages": {
+      "errors": [],
+      "infos": [],
+      "warnings": []
+    },
+    "okay": true,
+    "timings": {
+      "parse_ms": 5072,
+      "total_ms": 5094
+    },
+    "tool_messages": {
+      "errors": [],
+      "infos": [],
+      "warnings": []
+    },
+    "info": {
+      "request_id": "77160b67-9ba5-4132-966d-016de5de1d65",
+      "environment": "lean-4.33.1",
+      "total_request_time_ms": 5217,
+      "queue_time_ms": 5,
+      "execution_time_ms": 5212,
+      "cached_response": false,
+      "_executor_commit_sha": "2b46c58b63817521af3df0053230341cdb549958",
+      "_executor_docker_image_id": "sha256:31c1fe26e15c5ae670bbce162ae3d54cbe198fcfdca53626b8944ff5fbcae8e4",
+      "_executor_artifact_sha256": "2e1642ce8b9139422d491c33722f87d155a615548c0c64511e78787f4db67142",
+      "environment_wait_time_us": 9,
+      "environment_total_time_us": 5205698,
+      "environment_pool_size": 64,
+      "_predicted_warmness": "warm",
+      "_actual_env_warm_state": "warm"
+    }
+  }
+}

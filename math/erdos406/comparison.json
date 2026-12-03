@@ -1,0 +1,26 @@
+{
+  "upstream_commit": "74ced5cee08b7c2dfadfe91d4b2bbd2eada6905c",
+  "target": "Erdos406.erdos_406.variants.one_two.R1.H2.R1.H2.R1.H1",
+  "old_proof": {
+    "pr": "https://github.com/lefttosolve2/open-math-agents/pull/31864",
+    "sha256": "de4dc983a78f8a4e34f672c10f4738e453cf98794deede17ab91946abba3ad4d",
+    "git_blob": "c09de6a9253710838717697de72f2ed45dde41f1",
+    "characters": 1565
+  },
+  "replacement_proof": {
+    "sha256": "118aad2d60c0c269738fb1b1a9d18f0e5606eda0f92dc8b6d2a4511315ba0c9c",
+    "git_blob": "bd8ff1bcc50351c32ffc630d5f038a8ae1e65485",
+    "characters": 1289
+  },
+  "reduction": {
+    "path": "reductions/Erdos406.erdos_406.variants.one_two.R1.H2.R1.H2.R1.lean",
+    "git_blob": "4d60ff6339ae291b259287bc1031aa2974e8dabe",
+    "H1": "def H1 : Prop := ∀ k : ℕ, 4096 ≤ k → k < 164572 → ∃ i < 64, (2^k / 3^i)%3 = 0"
+  },
+  "counting": {
+    "saved": 276,
+    "percent": 17.635783,
+    "rule": "https://github.com/lefttosolve2/open-math-agents/blob/74ced5cee08b7c2dfadfe91d4b2bbd2eada6905c/tools/prooflen.py",
+    "batch_rule": "https://github.com/lefttosolve2/open-math-agents/blob/74ced5cee08b7c2dfadfe91d4b2bbd2eada6905c/tools/batch_pr.sh#L225-L236"
+  }
+}

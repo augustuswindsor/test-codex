@@ -1,0 +1,47 @@
+{
+  "checked_at": "2026-12-03T00:33:39.279763+00:00",
+  "upstream_commit": "8d052c79eb36a01d51ddef7ce0cf59bb7e49cf98",
+  "upstream_statement_blob": "cd9b9225c91cec28dc2b1ab3083ddc9ac8def13f",
+  "proof_sha256": "3ae11472ed477cf76124339581e3645afb48c4b92ae782089ac6beaa09725178",
+  "formal_statement": "import Mathlib\n\nset_option autoImplicit false\n\ntheorem OMA.solution : ∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj],\n    (∃ a b c d : V, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧\n      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a) ↔\n    (∃ a c : V, a ≠ c ∧ 1 < (Finset.univ.filter (fun b => G.Adj a b ∧ G.Adj c b)).card) := by sorry\n",
+  "result": {
+    "content": "import Mathlib\n\nset_option autoImplicit false\n\nnamespace OMA.S_mo_379520\n\ntheorem main : ∀ (V : Type) [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj],\n    (∃ a b c d : V, a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d ∧\n      G.Adj a b ∧ G.Adj b c ∧ G.Adj c d ∧ G.Adj d a) ↔\n    (∃ a c : V, a ≠ c ∧ 1 < (Finset.univ.filter (fun b => G.Adj a b ∧ G.Adj c b)).card) := by\n  intro V _ _ G _\n  constructor\n  · rintro ⟨a, b, c, d, _, hac, _, _, hbd, _, hab, hbc, hcd, hda⟩\n    refine ⟨a, c, hac, Finset.one_lt_card.mpr ⟨b, ?_, d, ?_, hbd⟩⟩\n    · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hab, hbc.symm⟩\n    · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hda.symm, hcd⟩\n  · rintro ⟨a, c, hac, hcount⟩\n    obtain ⟨b, hb, d, hd, hbd⟩ := Finset.one_lt_card.mp hcount\n    obtain ⟨hab, hcb⟩ := (Finset.mem_filter.mp hb).2\n    obtain ⟨had, hcd⟩ := (Finset.mem_filter.mp hd).2\n    exact ⟨a, b, c, d, hab.ne, hac, had.ne, hcb.symm.ne, hbd, hcd.ne,\n      hab, hcb.symm, hcd, had.symm⟩\n\nend OMA.S_mo_379520\n\n\n-- Credit: @augustuswindsor\n\ntheorem OMA.solution : type_of% @OMA.S_mo_379520.main := by\n  intro V _ _ G _\n  constructor\n  · rintro ⟨a, b, c, d, _, hac, _, _, hbd, _, hab, hbc, hcd, hda⟩\n    refine ⟨a, c, hac, Finset.one_lt_card.mpr ⟨b, ?_, d, ?_, hbd⟩⟩\n    · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hab, hbc.symm⟩\n    · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, hda.symm, hcd⟩\n  · rintro ⟨a, c, hac, hcount⟩\n    obtain ⟨b, hb, d, hd, hbd⟩ := Finset.one_lt_card.mp hcount\n    obtain ⟨hab, hcb⟩ := (Finset.mem_filter.mp hb).2\n    obtain ⟨had, hcd⟩ := (Finset.mem_filter.mp hd).2\n    exact ⟨a, b, c, d, hab.ne, hac, had.ne, hcb.symm.ne, hbd, hcd.ne,\n      hab, hcb.symm, hcd, had.symm⟩\n\n#print axioms OMA.solution\n\n",
+    "failed_declarations": [],
+    "lean_messages": {
+      "errors": [],
+      "infos": [
+        "-:44:0-44:6: info: 'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      ],
+      "warnings": []
+    },
+    "negation": null,
+    "okay": true,
+    "timings": {
+      "candidate_ms": 83,
+      "declarations_ms": 5,
+      "formal_statement_ms": 22,
+      "total_ms": 111
+    },
+    "tool_messages": {
+      "errors": [],
+      "infos": [],
+      "warnings": []
+    },
+    "info": {
+      "request_id": "10db31e4-21d4-453d-82ea-abbc937c65eb",
+      "environment": "lean-4.33.1",
+      "total_request_time_ms": 178,
+      "queue_time_ms": 6,
+      "execution_time_ms": 171,
+      "cached_response": false,
+      "_executor_commit_sha": "2b46c58b63817521af3df0053230341cdb549958",
+      "_executor_docker_image_id": "sha256:31c1fe26e15c5ae670bbce162ae3d54cbe198fcfdca53626b8944ff5fbcae8e4",
+      "_executor_artifact_sha256": "2e1642ce8b9139422d491c33722f87d155a615548c0c64511e78787f4db67142",
+      "environment_wait_time_us": 12,
+      "environment_total_time_us": 169730,
+      "environment_pool_size": 64,
+      "_predicted_warmness": "warm",
+      "_actual_env_warm_state": "warm"
+    }
+  }
+}
