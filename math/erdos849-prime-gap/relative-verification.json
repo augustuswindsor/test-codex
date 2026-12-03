@@ -1,0 +1,42 @@
+{
+  "environment": "lean-4.33.1",
+  "source_sha256": "b91862bab41644d8da9862a11f85097a240a6c508f3d0f3e9ee6ae7c6715fee7",
+  "matches_source_ignoring_trailing_whitespace": true,
+  "http_status": 200,
+  "reply": {
+    "failed_declarations": [],
+    "lean_messages": {
+      "errors": [],
+      "infos": [
+        "-:3003:0-3003:6: info: 'PrimeGapRatio.unique_worst_relative_gap' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      ],
+      "warnings": []
+    },
+    "okay": true,
+    "timings": {
+      "parse_ms": 63950,
+      "total_ms": 64021
+    },
+    "tool_messages": {
+      "errors": [],
+      "infos": [],
+      "warnings": []
+    },
+    "info": {
+      "request_id": "e6be8cbb-e587-4685-b605-a197a8f66ed4",
+      "environment": "lean-4.33.1",
+      "total_request_time_ms": 64422,
+      "queue_time_ms": 8,
+      "execution_time_ms": 64413,
+      "cached_response": false,
+      "_executor_commit_sha": "2b46c58b63817521af3df0053230341cdb549958",
+      "_executor_docker_image_id": "sha256:31c1fe26e15c5ae670bbce162ae3d54cbe198fcfdca53626b8944ff5fbcae8e4",
+      "_executor_artifact_sha256": "2e1642ce8b9139422d491c33722f87d155a615548c0c64511e78787f4db67142",
+      "environment_wait_time_us": 42050,
+      "environment_total_time_us": 64334153,
+      "environment_pool_size": 64,
+      "_predicted_warmness": "warm",
+      "_actual_env_warm_state": "warm"
+    }
+  }
+}
