@@ -1,0 +1,51 @@
+{
+  "http_status": 200,
+  "url": "https://api.axle.axiommath.ai/api/v1/verify_proof",
+  "environment": "lean-4.33.1",
+  "upstream_statement_blob": "f252ac6831a987288ce2ba8574bc6c7e3ef8a4c5",
+  "upstream_reduction_blob": "900843f5dae554b99f652e6e811d6a92b65d32e1",
+  "independent_statement": "import Mathlib\n\nnamespace OMA.S_oeis_a398551\ndef IsIsolated (p : ℕ) : Prop := p.Prime ∧ ¬ (p - 2).Prime ∧ ¬ (p + 2).Prime\nend OMA.S_oeis_a398551\n\ntheorem A398551.recurring_minima_iff (p : ℕ) :\n    (∀ bound : ℕ, ∃ n : ℕ, bound < n ∧ Even n ∧ IsLeast {a : ℕ | ∃ b : ℕ, OMA.S_oeis_a398551.IsIsolated a ∧ OMA.S_oeis_a398551.IsIsolated b ∧ a + b = n} p) ↔ OMA.S_oeis_a398551.IsIsolated p ∧ 2 < p := by sorry\ntheorem A398551.least_summands_unbounded (cutoff floor : ℕ) :\n    ∃ p n : ℕ, cutoff < p ∧ floor < n ∧ Even n ∧ IsLeast {a : ℕ | ∃ b : ℕ, OMA.S_oeis_a398551.IsIsolated a ∧ OMA.S_oeis_a398551.IsIsolated b ∧ a + b = n} p := by sorry\n",
+  "candidate_sha256": "04a9e5f3ad87a5caaa5a76427983838386df1c7c27b72c6013da68f5f41c3913",
+  "matches_candidate_ignoring_trailing_whitespace": true,
+  "allow_statement_axioms": false,
+  "ignore_imports": false,
+  "elapsed_seconds": 1.688,
+  "reply": {
+    "content": "import Mathlib\n\nnamespace OMA.S_oeis_a398551\n\ndef IsIsolated (p : ℕ) : Prop := p.Prime ∧ ¬ (p - 2).Prime ∧ ¬ (p + 2).Prime\n\nend OMA.S_oeis_a398551\n\nnamespace A398551\n\nopen OMA.S_oeis_a398551\n\nprivate theorem composite_of_factor {d a : ℕ} (hd : 1 < d) (hda : d < a)\n    (hdiv : d ∣ a) : ¬ a.Prime := by\n  intro ha\n  rcases (Nat.dvd_prime ha).mp hdiv with h | h <;> omega\n\n/-- Every odd isolated prime occurs as the least isolated summand at arbitrarily large even totals. -/\ntheorem least_summand_recurs {p : ℕ} (hp : IsIsolated p) (hp2 : 2 < p) (bound : ℕ) :\n    ∃ n : ℕ, bound < n ∧ Even n ∧\n      IsLeast {a : ℕ | ∃ b : ℕ, IsIsolated a ∧ IsIsolated b ∧ a + b = n} p := by\n  have hp5 : 5 ≤ p := by\n    by_contra! h\n    interval_cases p <;> norm_num [IsIsolated] at hp\n  let m := (p - 1).factorial\n  have : NeZero m := ⟨(Nat.factorial_pos _).ne'⟩\n  have hcop : p.Coprime m := by\n    apply hp.1.coprime_iff_not_dvd.mpr\n    intro h\n    have h' : p ≤ p - 1 := (hp.1.dvd_factorial).mp h\n    omega\n  have hu : IsUnit (-(p : ZMod m)) := ((ZMod.isUnit_iff_coprime p m).mpr hcop).neg\n  obtain ⟨q, hbig, hq, hcong⟩ := Nat.forall_exists_prime_gt_and_eq_mod hu (max bound (p+4))\n  have hbq : bound < q := lt_of_le_of_lt (le_max_left _ _) hbig\n  have hpq : p+4 < q := lt_of_le_of_lt (le_max_right _ _) hbig\n  have hzero : ((p + q : ℕ) : ZMod m) = ((0 : ℕ) : ZMod m) := by\n    push_cast\n    rw [hcong]\n    simp\n  have hmn : m ∣ p + q := Nat.modEq_zero_iff_dvd.mp\n    ((ZMod.natCast_eq_natCast_iff (p+q) 0 m).mp hzero)\n  have hmultiple {d : ℕ} (hd : 0 < d) (hsmall : d < p) : d ∣ p + q :=\n    (Nat.dvd_factorial hd (by omega : d ≤ p - 1)).trans hmn\n  let lo := (p - 2).minFac\n  let hi := (p + 2).minFac\n  have hlo : 2 ≤ lo := (Nat.minFac_prime (by omega : p-2 ≠ 1)).two_le\n  have hhi : 2 ≤ hi := (Nat.minFac_prime (by omega : p+2 ≠ 1)).two_le\n  have hlop : lo < p := by\n    have h : lo ≤ p - 2 := Nat.minFac_le (by omega)\n    omega\n  have hhip : hi < p := by\n    have hsq : hi ^ 2 ≤ p + 2 := Nat.minFac_sq_le_self (by omega) hp.2.2\n    have htwice : 2 * hi ≤ hi ^ 2 := by simpa [sq] using Nat.mul_le_mul_right hi hhi\n    omega\n  have hloadd : lo ∣ q + 2 := by\n    have h := Nat.dvd_sub (hmultiple (by omega) hlop) (Nat.minFac_dvd (p-2))\n    rwa [show p+q-(p-2)=q+2 by omega] at h\n  have hisub : hi ∣ q - 2 := by\n    have h := Nat.dvd_sub (hmultiple (by omega) hhip) (Nat.minFac_dvd (p+2))\n    rwa [show p+q-(p+2)=q-2 by omega] at h\n  have hqiso : IsIsolated q := ⟨hq, composite_of_factor (by omega) (by omega) hisub,\n    composite_of_factor (by omega) (by omega) hloadd⟩\n  refine ⟨p + q, by omega, even_iff_two_dvd.mpr (hmultiple (by decide) (by omega)), ?_⟩\n  refine ⟨⟨q, hp, hqiso, rfl⟩, ?_⟩\n  intro a ha\n  obtain ⟨b, ha, hb, hab⟩ := ha\n  by_contra! hsmall\n  have ha2 := ha.1.two_le\n  have h : a ∣ a + b := hab ▸ hmultiple (by omega) hsmall\n  have hd : a ∣ b := (Nat.dvd_add_iff_right (dvd_refl a)).mpr h\n  exact composite_of_factor (by omega) (by omega) hd hb.1\n\n/-- The realized least summands on arbitrarily large even totals have an exact classification. -/\ntheorem recurring_minima_iff (p : ℕ) :\n    (∀ bound : ℕ, ∃ n : ℕ, bound < n ∧ Even n ∧\n      IsLeast {a : ℕ | ∃ b : ℕ, IsIsolated a ∧ IsIsolated b ∧ a + b = n} p) ↔\n    IsIsolated p ∧ 2 < p := by\n  constructor\n  · intro h\n    obtain ⟨n, hn, hen, hleast⟩ := h 4\n    obtain ⟨q, hp, hq, hsum⟩ := hleast.1\n    refine ⟨hp, ?_⟩\n    have hpge := hp.1.two_le\n    obtain ⟨k, hk⟩ := hen\n    rcases hq.1.eq_two_or_odd with he | ho <;> omega\n  · rintro ⟨hp, hgt⟩ bound\n    exact least_summand_recurs hp hgt bound\n\n\n/-- Both the even total and its least available isolated prime can be arbitrarily large. -/\ntheorem least_summands_unbounded (cutoff floor : ℕ) :\n    ∃ p n : ℕ, cutoff < p ∧ floor < n ∧ Even n ∧\n      IsLeast {a : ℕ | ∃ b : ℕ, IsIsolated a ∧ IsIsolated b ∧ a + b = n} p := by\n  have hu : IsUnit ((23 : ℕ) : ZMod 30) := (ZMod.isUnit_iff_coprime 23 30).mpr (by decide)\n  obtain ⟨p, hbig, hp, hres⟩ := Nat.forall_exists_prime_gt_and_eq_mod hu (max cutoff 7)\n  have hc : cutoff < p := lt_of_le_of_lt (le_max_left _ _) hbig\n  have h7 : 7 < p := lt_of_le_of_lt (le_max_right _ _) hbig\n  have hm : p % 30 = 23 := by\n    simpa [Nat.ModEq] using (ZMod.natCast_eq_natCast_iff p 23 30).mp hres\n  have h3 : 3 ∣ p - 2 := by omega\n  have h5 : 5 ∣ p + 2 := by omega\n  have hiso : IsIsolated p := ⟨hp, composite_of_factor (by decide) (by omega) h3,\n    composite_of_factor (by decide) (by omega) h5⟩\n  obtain ⟨n, hn, he, hmin⟩ := least_summand_recurs hiso (by omega) floor\n  exact ⟨p, n, hc, hn, he, hmin⟩\n\nend A398551\n\n",
+    "failed_declarations": [],
+    "lean_messages": {
+      "errors": [],
+      "infos": [],
+      "warnings": []
+    },
+    "negation": null,
+    "okay": true,
+    "timings": {
+      "candidate_ms": 540,
+      "declarations_ms": 19,
+      "formal_statement_ms": 27,
+      "total_ms": 588
+    },
+    "tool_messages": {
+      "errors": [],
+      "infos": [],
+      "warnings": []
+    },
+    "info": {
+      "request_id": "c540b8f4-4f6b-4236-9b7f-6c011a415b8e",
+      "environment": "lean-4.33.1",
+      "total_request_time_ms": 667,
+      "queue_time_ms": 7,
+      "execution_time_ms": 660,
+      "cached_response": false,
+      "_executor_commit_sha": "2b46c58b63817521af3df0053230341cdb549958",
+      "_executor_docker_image_id": "sha256:31c1fe26e15c5ae670bbce162ae3d54cbe198fcfdca53626b8944ff5fbcae8e4",
+      "_executor_artifact_sha256": "2e1642ce8b9139422d491c33722f87d155a615548c0c64511e78787f4db67142",
+      "environment_wait_time_us": 7,
+      "environment_total_time_us": 655321,
+      "environment_pool_size": 64,
+      "_predicted_warmness": "warm",
+      "_actual_env_warm_state": "warm"
+    }
+  }
+}

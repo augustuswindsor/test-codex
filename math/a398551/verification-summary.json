@@ -1,0 +1,39 @@
+{
+  "range_inclusive": [
+    630,
+    10000000000
+  ],
+  "even_integers_covered": 4999999686,
+  "max_least_summand": 7069,
+  "unique_total_at_max": 7919811902,
+  "other_summand": 7919804833,
+  "nonempty_histogram_bins": 407,
+  "odd_isolated_primes_through_max": 584,
+  "absent_as_least_in_range": 177,
+  "smallest_absent": 3323,
+  "exclusions": {
+    "first_not_isolated": 6485,
+    "second_composite": 579,
+    "second_lower_neighbor_prime": 5
+  },
+  "histogram_sha256": "7fe84d456a6490dbcfbf459058c7d36e7ff25e86cb36c0ffe873a5a47c657dc9",
+  "second_histogram_sha256": "7fe84d456a6490dbcfbf459058c7d36e7ff25e86cb36c0ffe873a5a47c657dc9",
+  "lean_receipts": {
+    "kernel-final.json": {
+      "proof_source_sha256": "b3285297b42ebf5b49020fcfc7a882c2060212b96e6de4d79e8a843d6f480dae",
+      "request_id": "7e67d7b6-1492-4110-9115-82c31af6ca16"
+    },
+    "type-verification.json": {
+      "proof_source_sha256": "227aab0bddb59c1912ae1ed417b5722c0276fd3087866bb94dce08255469d04a",
+      "request_id": "3c302785-b6dd-4561-b92c-8848f9a774f6"
+    },
+    "recurring-kernel.json": {
+      "proof_source_sha256": "25972fd7ebf1bfc2923011f15680b93cdf40d25564772a26b896a5dac6819ec2",
+      "request_id": "a74995e2-2795-491f-80f7-009619fc4a78"
+    },
+    "recurring-types.json": {
+      "proof_source_sha256": "04a9e5f3ad87a5caaa5a76427983838386df1c7c27b72c6013da68f5f41c3913",
+      "request_id": "c540b8f4-4f6b-4236-9b7f-6c011a415b8e"
+    }
+  }
+}

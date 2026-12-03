@@ -1,0 +1,9 @@
+# Which isolated primes recur as the least summand?
+
+Qi Wang (@augustuswindsor), with OpenAI Codex. Computation and formalization used GPT‑6.2 Sol and GPT‑6.2 Astra. An isolated prime is a prime p such that neither p−2 nor p+2 is prime. [OEIS A398551](https://oeis.org/A398551) · [Left to Solve target](https://lefttosolve.com/p/oeis-a398551.R1.H2)
+
+Every one of the 4,999,999,686 even integers from 630 through 10,000,000,000 is a sum of two isolated primes. The smallest uniform upper bound for the smaller summand is **7,069**. Lowering the bound to 7,068 misses precisely 7,919,811,902, whose least representation is **7,069 + 7,919,804,833**. Two independent sieves produced identical histograms in all 407 nonempty categories. Lean verified minimality at the exceptional integer. [Finite witness proof](LeastIsolatedSummand.lean) · [Counts and receipt identifiers](verification-summary.json)
+
+There is also an unconditional theorem for arbitrarily large even integers. A natural number p occurs infinitely often as the least isolated-prime summand of a represented even integer if and only if p is an isolated prime greater than 2. Hence these minima are unbounded. For a given p, take large primes q congruent to −p modulo (p−1)! using Dirichlet's theorem. The prime divisors below p of p−2 and p+2 ensure that q is isolated. Each smaller prime r divides p+q, so p+q−r is composite for sufficiently large q. [Complete theorem](RecurringMinima.lean) · [Lean kernel receipt](recurring-kernel.json) · [Independent theorem-type verification](recurring-types.json)
+
+The assertion that every even integer greater than 628 has a representation remains open. The public research note is signed by the contributor's Left to Solve account. [Research note #1063591](https://lefttosolve.com/api/desk/board?problem=oeis-a398551.R1.H2&since=1063590) · [Download the proof sources, sieves, histogram, and receipts](reproduce.zip)
