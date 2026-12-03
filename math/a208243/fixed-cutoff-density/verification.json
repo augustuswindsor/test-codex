@@ -1,0 +1,43 @@
+{
+  "http_status": 200,
+  "source_sha256": "9d7945d3a041bae67ec8674a34d40f7a4b7e9aeb687d05e5546b27b548fe2267",
+  "matches_source_ignoring_trailing_whitespace": true,
+  "reply": {
+    "content": "import Mathlib\n\n/-!\n# A counting obstruction to a fixed upper bound on q in A208243\n\nOnly the equality and the primality of p are used. The practical-number\nrequirements would produce a subset of the indices counted here.\n-/\n\nnamespace A208243FixedCutoff\n\nnoncomputable def covered (N Q : ℕ) : Finset ℕ := by\n  classical\n  exact (Finset.range (N + 1)).filter\n    (fun n => ∃ p q : ℕ, p.Prime ∧ q ≤ Q ∧ 2*n - 1 = p + q)\n\n/-- Each covered index is recovered from a prime at most 2N and an offset at most Q. -/\ntheorem covered_card_le (N Q : ℕ) :\n    (covered N Q).card ≤ (Q+1) * Nat.primeCounting (2*N) := by\n  classical\n  let pairs := (Nat.primesLE (2*N)).product (Finset.range (Q+1))\n  let recover : ℕ × ℕ → ℕ := fun t => (t.1 + t.2 + 1) / 2\n  have hsub : covered N Q ⊆ pairs.image recover := by\n    intro n hn\n    rw [covered, Finset.mem_filter] at hn\n    have hn' : n ≤ N := Nat.lt_succ_iff.mp (Finset.mem_range.mp hn.1)\n    obtain ⟨p, q, hp, hq, heq⟩ := hn.2\n    have hp' : 2 ≤ p := hp.two_le\n    refine Finset.mem_image.mpr ⟨(p,q), ?_, ?_⟩\n    · exact Finset.mem_product.mpr ⟨Nat.mem_primesLE.mpr ⟨by omega, hp⟩,\n        Finset.mem_range.mpr (by omega)⟩\n    · dsimp [recover]\n      omega\n  calc\n    (covered N Q).card ≤ (pairs.image recover).card := Finset.card_le_card hsub\n    _ ≤ pairs.card := Finset.card_image_le\n    _ = (Q+1) * Nat.primeCounting (2*N) := by simp [pairs, Nat.mul_comm]\n\n#print axioms covered_card_le\n\nend A208243FixedCutoff\n\nnamespace A208243FixedCutoff\n\nopen Filter Topology\n\nprivate theorem prime_density_real :\n    Tendsto (fun x : ℝ => (Nat.primeCounting ⌊x⌋₊ : ℝ) / x) atTop (𝓝 0) := by\n  have hi : Tendsto (fun x : ℝ => (Real.log x)⁻¹) atTop (𝓝 0) :=\n    tendsto_inv_atTop_zero.comp Real.tendsto_log_atTop\n  have hh : Tendsto (fun x : ℝ => (Real.log 4 + 1) * (Real.log x)⁻¹) atTop (𝓝 0) := by\n    simpa using Filter.Tendsto.const_mul (Real.log 4 + 1) hi\n  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hh ?_ ?_\n  · filter_upwards [eventually_ge_atTop (0 : ℝ)] with x hx\n    exact div_nonneg (Nat.cast_nonneg _) hx\n  · filter_upwards [Chebyshev.eventually_primeCounting_le (show (0 : ℝ) < 1 by norm_num),\n      eventually_gt_atTop (1 : ℝ)] with x hx hx1\n    have hpos : 0 < x := by linarith\n    have hlog : 0 < Real.log x := Real.log_pos hx1\n    calc\n      (Nat.primeCounting ⌊x⌋₊ : ℝ) / x ≤ ((Real.log 4 + 1) * x / Real.log x) / x :=\n        div_le_div_of_nonneg_right hx hpos.le\n      _ = (Real.log 4 + 1) * (Real.log x)⁻¹ := by\n        field_simp [hpos.ne', hlog.ne']\n\n/-- A fixed offset cutoff covers a set of indices of natural density zero. -/\ntheorem covered_density_zero (Q : ℕ) :\n    Tendsto (fun N : ℕ => ((covered N Q).card : ℝ) / (N : ℝ)) atTop (𝓝 0) := by\n  have harg : Tendsto (fun N : ℕ => (2 : ℝ) * (N : ℝ)) atTop atTop :=\n    Filter.Tendsto.const_mul_atTop (by norm_num) tendsto_natCast_atTop_atTop\n  have hpc : Tendsto (fun N : ℕ => (Nat.primeCounting (2*N) : ℝ) / (2*(N : ℝ)))\n      atTop (𝓝 0) := by\n    convert prime_density_real.comp harg using 1\n    funext N\n    have hf : ⌊(2 : ℝ) * (N : ℝ)⌋₊ = 2*N := by\n      rw [show (2 : ℝ) * (N : ℝ) = ((2 * N : ℕ) : ℝ) by push_cast; rfl, Nat.floor_natCast]\n    simp only [Function.comp_apply, hf]\n  have hu : Tendsto (fun N : ℕ =>\n      (2*((Q : ℝ)+1)) * ((Nat.primeCounting (2*N) : ℝ) / (2*(N : ℝ)))) atTop (𝓝 0) := by\n    simpa using Filter.Tendsto.const_mul (2*((Q : ℝ)+1)) hpc\n  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hu ?_ ?_\n  · exact Filter.Eventually.of_forall fun n => div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)\n  · filter_upwards [eventually_gt_atTop (0 : ℕ)] with N hN\n    have hcast : ((covered N Q).card : ℝ) ≤ ((Q : ℝ)+1) * (Nat.primeCounting (2*N) : ℝ) := by\n      exact_mod_cast covered_card_le N Q\n    have hpos : 0 < (N : ℝ) := by exact_mod_cast hN\n    calc\n      ((covered N Q).card : ℝ) / (N : ℝ)\n          ≤ (((Q : ℝ)+1) * (Nat.primeCounting (2*N) : ℝ)) / (N : ℝ) :=\n        div_le_div_of_nonneg_right hcast hpos.le\n      _ = (2*((Q : ℝ)+1)) * ((Nat.primeCounting (2*N) : ℝ) / (2*(N : ℝ))) := by\n        field_simp [hpos.ne']\n\n#print axioms covered_density_zero\n\nend A208243FixedCutoff\n",
+    "failed_declarations": [],
+    "lean_messages": {
+      "errors": [],
+      "infos": [
+        "-:39:0-39:6: info: 'A208243FixedCutoff.covered_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "-:94:0-94:6: info: 'A208243FixedCutoff.covered_density_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      ],
+      "warnings": []
+    },
+    "okay": true,
+    "timings": {
+      "parse_ms": 1270,
+      "total_ms": 1274
+    },
+    "tool_messages": {
+      "errors": [],
+      "infos": [],
+      "warnings": []
+    },
+    "info": {
+      "request_id": "769ae839-91f3-42c9-ac6d-f027fc513194",
+      "environment": "lean-4.33.1",
+      "total_request_time_ms": 1369,
+      "queue_time_ms": 10,
+      "execution_time_ms": 1358,
+      "cached_response": false,
+      "_executor_commit_sha": "2b46c58b63817521af3df0053230341cdb549958",
+      "_executor_docker_image_id": "sha256:31c1fe26e15c5ae670bbce162ae3d54cbe198fcfdca53626b8944ff5fbcae8e4",
+      "_executor_artifact_sha256": "2e1642ce8b9139422d491c33722f87d155a615548c0c64511e78787f4db67142",
+      "environment_wait_time_us": 8,
+      "environment_total_time_us": 1353253,
+      "environment_pool_size": 64,
+      "_predicted_warmness": "warm",
+      "_actual_env_warm_state": "warm"
+    }
+  }
+}

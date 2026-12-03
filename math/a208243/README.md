@@ -8,6 +8,8 @@ Take $n=3$. Then $2n-1=5=3+2$. The first summand, 3, is prime. The second summan
 
 Two independently written programs found a representation at every index from 3 through 100,000,000,000. The smallest uniform upper limit on the practical summand is **48,544**. Exactly one index requires it: **58,662,846,743**. Lean verifies this minimum at that particular index. The exhaustive coverage and its uniqueness over the whole range follow from the two matching enumerations. This endpoint is 500 times the one recorded by the sequence author on OEIS. [Computations, record table and formal extremal proof](large-range/README.md) · [Complete verification archive](large-range/A208243-100B.zip) · [Author's OEIS record](https://oeis.org/A208243)
 
+There is also a long-run limitation on every fixed cap. For any fixed Q, the fraction of indices representable with q ≤ Q tends to zero as the range grows. Lean proves the finite counting estimate and the limit. [Proof of the density statement](fixed-cutoff-density/README.md)
+
 ## What the proof establishes
 
 For each integer $3\le n\le3000$, the Lean proof constructs a prime $p$ and a positive integer $q$ such that $2n-1=p+q$ and both $q$ and $q+2$ are practical. There are 2,998 indices in this range. The same list of 19 candidate values of $q$ serves the whole range. [Left to Solve finite step](https://lefttosolve.com/p/oeis-a208243.R1.H1)
