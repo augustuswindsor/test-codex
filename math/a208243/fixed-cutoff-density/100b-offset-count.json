@@ -1,0 +1,84 @@
+{
+  "N": 100000000000,
+  "eligible_indices": 99999999998,
+  "pi_2N": 8007105059,
+  "min_number_of_offsets": 13,
+  "missed_with_12": 3914739290,
+  "intervals": [
+    {
+      "first": 3,
+      "last": 10000000000,
+      "window_start_index": 0,
+      "primes": 882206716,
+      "overlap": 0
+    },
+    {
+      "first": 10000000001,
+      "last": 20000000000,
+      "window_start_index": 9999949952,
+      "primes": 829752978,
+      "overlap": 4261
+    },
+    {
+      "first": 20000000001,
+      "last": 30000000000,
+      "window_start_index": 19999949952,
+      "primes": 812086790,
+      "overlap": 4068
+    },
+    {
+      "first": 30000000001,
+      "last": 40000000000,
+      "window_start_index": 29999949952,
+      "primes": 801025097,
+      "overlap": 4006
+    },
+    {
+      "first": 40000000001,
+      "last": 50000000000,
+      "window_start_index": 39999949952,
+      "primes": 792999500,
+      "overlap": 3933
+    },
+    {
+      "first": 50000000001,
+      "last": 60000000000,
+      "window_start_index": 49999949952,
+      "primes": 786708502,
+      "overlap": 3916
+    },
+    {
+      "first": 60000000001,
+      "last": 70000000000,
+      "window_start_index": 59999949952,
+      "primes": 781570682,
+      "overlap": 3923
+    },
+    {
+      "first": 70000000001,
+      "last": 80000000000,
+      "window_start_index": 69999949952,
+      "primes": 777211674,
+      "overlap": 3895
+    },
+    {
+      "first": 80000000001,
+      "last": 90000000000,
+      "window_start_index": 79999949952,
+      "primes": 773448100,
+      "overlap": 3877
+    },
+    {
+      "first": 90000000001,
+      "last": 100000000000,
+      "window_start_index": 89999949952,
+      "primes": 770130788,
+      "overlap": 3889
+    }
+  ],
+  "independent_prime_count": {
+    "software": "SymPy 1.14.0",
+    "expression": "primepi(200_000_000_000)",
+    "value": 8007105059
+  }
+}

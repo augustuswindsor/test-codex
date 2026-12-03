@@ -1,0 +1,44 @@
+{
+  "http_status": 200,
+  "source_sha256": "f680dbe7bbf7ca306afd65464bcc50c9ab0bf4248a5cc7b2870696536c31bd0d",
+  "matches_source_ignoring_trailing_whitespace": true,
+  "reply": {
+    "content": "import Mathlib\n\n/-! Any menu of fewer than logarithmically many offsets covers a vanishing\nproportion of the A208243 indices. The menu may change completely at each N. -/\n\nnamespace A208243Menus\n\nopen Filter Topology\n\nnoncomputable def coveredBy (N : ℕ) (S : Finset ℕ) : Finset ℕ := by\n  classical\n  exact (Finset.range (N + 1)).filter\n    (fun n => ∃ p q : ℕ, p.Prime ∧ q ∈ S ∧ 2*n - 1 = p + q)\n\ntheorem count_pairs (N : ℕ) (S : Finset ℕ) :\n    (coveredBy N S).card ≤ S.card * Nat.primeCounting (2*N) := by\n  classical\n  let pairs := (Nat.primesLE (2*N)).product S\n  let recover : ℕ × ℕ → ℕ := fun t => (t.1 + t.2 + 1) / 2\n  have incl : coveredBy N S ⊆ pairs.image recover := by\n    intro n hn\n    rw [coveredBy, Finset.mem_filter] at hn\n    have hn' : n ≤ N := Nat.lt_succ_iff.mp (Finset.mem_range.mp hn.1)\n    obtain ⟨p, q, hp, hq, heq⟩ := hn.2\n    have hp' := hp.two_le\n    refine Finset.mem_image.mpr ⟨(p,q), ?_, ?_⟩\n    · exact Finset.mem_product.mpr ⟨Nat.mem_primesLE.mpr ⟨by omega, hp⟩, hq⟩\n    · dsimp [recover]\n      omega\n  calc\n    (coveredBy N S).card ≤ (pairs.image recover).card := Finset.card_le_card incl\n    _ ≤ pairs.card := Finset.card_image_le\n    _ = S.card * Nat.primeCounting (2*N) := by simp [pairs, Nat.mul_comm]\n\n/-- The same threshold for \"sufficiently large N\" works for every offset set S. -/\ntheorem uniform_bound (ε : ℝ) (hε : 0 < ε) :\n    ∀ᶠ N : ℕ in atTop, ∀ S : Finset ℕ,\n      ((coveredBy N S).card : ℝ) / (N : ℝ) ≤\n      (2 * (Real.log 4 + ε)) * ((S.card : ℝ) / Real.log (2 * (N : ℝ))) := by\n  have harg : Tendsto (fun N : ℕ => (2 : ℝ) * (N : ℝ)) atTop atTop :=\n    Filter.Tendsto.const_mul_atTop (by norm_num) tendsto_natCast_atTop_atTop\n  have hbound := harg.eventually (Chebyshev.eventually_primeCounting_le hε)\n  filter_upwards [hbound, eventually_gt_atTop (1 : ℕ)] with N hpc hN\n  intro S\n  have hpos : 0 < (N : ℝ) := by exact_mod_cast (by omega : 0 < N)\n  have hlog : 0 < Real.log (2 * (N : ℝ)) := Real.log_pos (by\n    have : (1 : ℝ) < N := by exact_mod_cast hN\n    linarith)\n  have hf : ⌊(2 : ℝ) * (N : ℝ)⌋₊ = 2*N := by\n    rw [show (2 : ℝ) * (N : ℝ) = ((2*N : ℕ) : ℝ) by push_cast; rfl, Nat.floor_natCast]\n  change (Nat.primeCounting ⌊(2 : ℝ) * (N : ℝ)⌋₊ : ℝ) ≤\n    (Real.log 4 + ε) * (2 * (N : ℝ)) / Real.log (2 * (N : ℝ)) at hpc\n  rw [hf] at hpc\n  have hc : ((coveredBy N S).card : ℝ) ≤ (S.card : ℝ) * (Nat.primeCounting (2*N) : ℝ) := by\n    exact_mod_cast count_pairs N S\n  calc\n    ((coveredBy N S).card : ℝ) / (N : ℝ) ≤\n        ((S.card : ℝ) * (Nat.primeCounting (2*N) : ℝ)) / (N : ℝ) :=\n      div_le_div_of_nonneg_right hc hpos.le\n    _ ≤ ((S.card : ℝ) * ((Real.log 4 + ε) * (2 * (N : ℝ)) /\n           Real.log (2 * (N : ℝ)))) / (N : ℝ) :=\n      div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left hpc (Nat.cast_nonneg _)) hpos.le\n    _ = (2 * (Real.log 4 + ε)) * ((S.card : ℝ) / Real.log (2 * (N : ℝ))) := by\n      field_simp [hpos.ne', hlog.ne']\n\n/-- The menu can be chosen separately for every N, with no bound on its largest entry. -/\ntheorem sublogarithmic_menus (S : ℕ → Finset ℕ)\n    (h : Tendsto (fun N : ℕ => ((S N).card : ℝ) / Real.log (2 * (N : ℝ))) atTop (𝓝 0)) :\n    Tendsto (fun N : ℕ => ((coveredBy N (S N)).card : ℝ) / (N : ℝ)) atTop (𝓝 0) := by\n  have hu : Tendsto (fun N : ℕ =>\n      (2 * (Real.log 4 + 1)) * (((S N).card : ℝ) / Real.log (2 * (N : ℝ)))) atTop (𝓝 0) := by\n    simpa using Filter.Tendsto.const_mul (2 * (Real.log 4 + 1)) h\n  refine tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds hu ?_ ?_\n  · exact Filter.Eventually.of_forall fun N => div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)\n  · filter_upwards [uniform_bound 1 (by norm_num)] with N hn\n    exact hn (S N)\n\n#print axioms count_pairs\n#print axioms uniform_bound\n#print axioms sublogarithmic_menus\n\nend A208243Menus\n",
+    "failed_declarations": [],
+    "lean_messages": {
+      "errors": [],
+      "infos": [
+        "-:78:0-78:6: info: 'A208243Menus.count_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "-:79:0-79:6: info: 'A208243Menus.uniform_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "-:80:0-80:6: info: 'A208243Menus.sublogarithmic_menus' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      ],
+      "warnings": []
+    },
+    "okay": true,
+    "timings": {
+      "parse_ms": 426,
+      "total_ms": 430
+    },
+    "tool_messages": {
+      "errors": [],
+      "infos": [],
+      "warnings": []
+    },
+    "info": {
+      "request_id": "a99894e5-b2f5-4dac-8281-b33383aa8dda",
+      "environment": "lean-4.33.1",
+      "total_request_time_ms": 524,
+      "queue_time_ms": 4,
+      "execution_time_ms": 519,
+      "cached_response": true,
+      "_executor_commit_sha": "2b46c58b63817521af3df0053230341cdb549958",
+      "_executor_docker_image_id": "sha256:31c1fe26e15c5ae670bbce162ae3d54cbe198fcfdca53626b8944ff5fbcae8e4",
+      "_executor_artifact_sha256": "2e1642ce8b9139422d491c33722f87d155a615548c0c64511e78787f4db67142",
+      "environment_wait_time_us": 8,
+      "environment_total_time_us": 514849,
+      "environment_pool_size": 64,
+      "_predicted_warmness": "warm",
+      "_actual_env_warm_state": "warm"
+    }
+  }
+}
