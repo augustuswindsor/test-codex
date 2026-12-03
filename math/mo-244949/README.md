@@ -1,0 +1,26 @@
+# The Snake and the Hunter
+
+**Qi Wang (@augustuswindsor), with OpenAI Codex.** The snake chooses an opening grid edge. The hunter and snake then alternate adding one unused vertex to either end. Both play optimally. The score is the final number of edges.
+
+| Grid | Best score | Scores over all distinct opening edges |
+| --- | ---: | --- |
+| 6 × 6 | **31** | 8 openings give 29, 36 give 30, and 16 give 31 |
+| 5 × 7 | **28** | 8 openings give 24, 4 give 25, 20 give 26, and 26 give 28 |
+
+On the 6 × 6 board, an edge incident to a corner is optimal. Two more symmetry classes are also optimal. A horizontal opening from (1,2) to (1,3) in zero-based row-column coordinates is one example of an interior optimum. The [full opening table](openings-6x6.csv) labels a vertex by row × width + column. Its multiplicity counts the distinct edges related by board symmetries. [5 × 7 opening table](openings-5x7.csv)
+
+After the opening, the unoccupied vertices and the two endpoints determine all future moves. The rest of the path determines which vertices have been used and imposes no other constraint. Reversing the path and applying grid symmetries preserve legal moves and scores. We used all eight symmetries of the square and four of the nonsquare rectangle.
+
+Two separately written searches check the table. [The first](snake.cpp) asks whether the snake can force at least a specified score. It stops as soon as it finds a sufficient move for the current player. [The second](exact_scores.cpp) computes an integer minimax value with alpha–beta pruning and caches lower and upper bounds. The searches use different move orders. For each representative opening they agree at both its exact value and the next larger integer. The cache checks the complete position key, so a collision only causes recomputation.
+
+```sh
+c++ -O3 -std=c++20 snake.cpp -o threshold
+c++ -O3 -std=c++20 exact_scores.cpp -o scores
+./scores 6 6
+./threshold 6 6 29 32
+./scores 5 7
+./threshold 5 7 24 29
+python verify_tables.py
+```
+
+The target declaration and the preceding computation of 31 were contributed by journeyseeker29-dotcom. The opening-by-opening tables, the 5 × 7 comparison and the two implementations here are our contribution. These are exhaustively computed game values. [Official statement](https://lefttosolve.com/p/mo-244949) · [Original question](https://mathoverflow.net/questions/244949)

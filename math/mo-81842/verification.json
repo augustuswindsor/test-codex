@@ -1,0 +1,44 @@
+{
+  "upstream": "72fe038bf2421ccf8c8141c4168cb254336abefd",
+  "statement_blob": "57a753a18d46cdb3898362e440b56889a5b78fc2",
+  "source_sha256": "482a7ae644c015fdad7e058fd5a0ed67717feb9efdded78dbb928446cf363bc2",
+  "specification": "import Mathlib\nset_option autoImplicit false\nopen MeasureTheory\n\ntheorem OMA.solution : ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (t : ℝ) (a w : Ω → ℝ), 0 ≤ t →\n    (∀ᵐ x ∂μ, 0 ≤ a x ∧ a x ≤ t ∧ 0 ≤ w x) →\n    Integrable w μ → Integrable (fun x => Real.exp (-a x) * w x) μ →\n    Real.exp (-t) * (∫ x, w x ∂μ) ≤ ∫ x, Real.exp (-a x) * w x ∂μ ∧\n    (∫ x, Real.exp (-a x) * w x ∂μ) ≤ ∫ x, w x ∂μ := by sorry\n",
+  "reply": {
+    "content": "import Mathlib\n\nopen MeasureTheory\n\nnamespace OMA.S_mo_81842\n\n/-- https://mathoverflow.net/questions/81842\nIf an occupation time lies between 0 and t and a weight is nonnegative, its\nexponential damping is between e^(−t) and 1 times the undamped integral.\nThis is the conditional Feynman–Kac bound for the displayed heat equation;\nthe representation and Brownian occupation time are not formalized here.\nFormalization: AI-generated with Codex, submitted by @Genbox. -/\ntheorem main : ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (t : ℝ) (a w : Ω → ℝ), 0 ≤ t →\n    (∀ᵐ x ∂μ, 0 ≤ a x ∧ a x ≤ t ∧ 0 ≤ w x) →\n    Integrable w μ → Integrable (fun x => Real.exp (-a x) * w x) μ →\n    Real.exp (-t) * (∫ x, w x ∂μ) ≤ ∫ x, Real.exp (-a x) * w x ∂μ ∧\n    (∫ x, Real.exp (-a x) * w x ∂μ) ≤ ∫ x, w x ∂μ := by\n  intro Ω _ μ t a w _ ha hw hd\n  constructor\n  · rw [← MeasureTheory.integral_const_mul]\n    apply MeasureTheory.integral_mono_ae (hw.const_mul (Real.exp (-t))) hd\n    filter_upwards [ha] with x hx\n    exact mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (neg_le_neg hx.2.1)) hx.2.2\n  · apply MeasureTheory.integral_mono_ae hd hw\n    filter_upwards [ha] with x hx\n    calc\n      Real.exp (-a x) * w x ≤ 1 * w x :=\n        mul_le_mul_of_nonneg_right (Real.exp_le_one_iff.mpr (neg_nonpos.mpr hx.1)) hx.2.2\n      _ = w x := one_mul _\n\nend OMA.S_mo_81842\n\n\nopen MeasureTheory\n\ntheorem OMA.solution : type_of% @OMA.S_mo_81842.main := by\n  intro Ω _ μ t a w _ ha hw hd\n  constructor\n  · rw [← MeasureTheory.integral_const_mul]\n    apply MeasureTheory.integral_mono_ae (hw.const_mul (Real.exp (-t))) hd\n    filter_upwards [ha] with x hx\n    exact mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (neg_le_neg hx.2.1)) hx.2.2\n  · apply MeasureTheory.integral_mono_ae hd hw\n    filter_upwards [ha] with x hx\n    calc\n      Real.exp (-a x) * w x ≤ 1 * w x :=\n        mul_le_mul_of_nonneg_right (Real.exp_le_one_iff.mpr (neg_nonpos.mpr hx.1)) hx.2.2\n      _ = w x := one_mul _\n\n",
+    "failed_declarations": [],
+    "lean_messages": {
+      "errors": [],
+      "infos": [],
+      "warnings": []
+    },
+    "negation": null,
+    "okay": true,
+    "timings": {
+      "candidate_ms": 134,
+      "declarations_ms": 48,
+      "formal_statement_ms": 36,
+      "total_ms": 219
+    },
+    "tool_messages": {
+      "errors": [],
+      "infos": [],
+      "warnings": []
+    },
+    "info": {
+      "request_id": "79afeb20-dded-4aa1-82a8-2964557b019e",
+      "environment": "lean-4.33.1",
+      "total_request_time_ms": 287,
+      "queue_time_ms": 6,
+      "execution_time_ms": 281,
+      "cached_response": false,
+      "_executor_commit_sha": "2b46c58b63817521af3df0053230341cdb549958",
+      "_executor_docker_image_id": "sha256:31c1fe26e15c5ae670bbce162ae3d54cbe198fcfdca53626b8944ff5fbcae8e4",
+      "_executor_artifact_sha256": "2e1642ce8b9139422d491c33722f87d155a615548c0c64511e78787f4db67142",
+      "environment_wait_time_us": 6,
+      "environment_total_time_us": 279714,
+      "environment_pool_size": 64,
+      "_predicted_warmness": "warm",
+      "_actual_env_warm_state": "warm"
+    }
+  }
+}
