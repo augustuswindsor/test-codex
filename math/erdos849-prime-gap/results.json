@@ -1,0 +1,32 @@
+{
+  "sieve": {
+    "left": 2010760,
+    "right": 7713133853,
+    "prime_count": 355041850,
+    "least_margin": 2523,
+    "worst_x": 2010760,
+    "next_prime": 2010881,
+    "ratio_x": 2010760,
+    "ratio_gap": 121,
+    "optimum_integer_constant": 16617,
+    "largest_gap": 354,
+    "largest_gap_start": 4302407359
+  },
+  "independent_prime_chain": {
+    "from": 2010760,
+    "to": 7713133853,
+    "constant": 16617,
+    "entries": 139038,
+    "first_prime": 2010881,
+    "last_prime": 7713429181,
+    "trial_divisor_cutoff": 87826,
+    "sha256": "0f3d0e03acaabee37464efe9155b079a594e37fb8bf7d3e8527759440faea164"
+  },
+  "indices_covered": 7711123094,
+  "formal_theorem": "PrimeGap.optimal_constant",
+  "source_sha256": "178546f97700ebab62cda5d84711e25c925ea02da83172d8b4026901227e3a2e",
+  "axle_request": "35bec15b-3349-44f9-ad49-027cc1ebb2f8",
+  "opn_node": "variant-3969f1f7--h2--h1--h4--h2--h3--h2--h2--h1--h2",
+  "opn_precheck": "01M8X5AQKRAJD78QYV4KYRYZB0",
+  "opn_proof_sha256": "c43d486fedbddba3fffcc9569b2e1b0efcd07f1572002129f1e027a4b22eee3e"
+}
