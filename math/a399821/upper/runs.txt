@@ -15,3 +15,9 @@ EXCLUDED gap=22 cutoff=401 threshold=1656 visits=3106323 seconds=772.491
 
 cluster_bounds exclude 24 397 3151 possible24.txt
 EXCLUDED gap=24 cutoff=397 threshold=3151 visits=12809292 seconds=822.69
+
+cluster_bounds exclude 24 397 3081 possible24.txt
+EXCLUDED gap=24 cutoff=397 threshold=3081 visits=19698084 seconds=1260.2
+
+verify_upper 22 401 1676
+EXCLUDED gap=22 cutoff=401 threshold=1676 period_roots=1372 nodes=173667174 seconds=2243.87

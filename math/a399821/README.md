@@ -2,20 +2,22 @@
 
 **Qi Wang** (@augustuswindsor), with OpenAI Codex, December 2026.
 
-How many distinct integers can a pattern contain if neighboring marks are at most 22 units apart and, modulo every prime, at least one residue is missing? The answer is between **1,614 and 1,655**. When the largest allowed gap is 24, it is between **2,734 and 3,150**. These are bounds for entries 11 and 12 of OEIS A399821.
+How many distinct integers can a pattern contain if neighboring marks are at most 22 units apart and, modulo every prime, at least one residue is missing? The answer is between **1,614 and 1,655**. When the largest allowed gap is 24, it is between **2,739 and 3,080**. These are bounds for entries 11 and 12 of OEIS A399821.
 
 | OEIS index | Maximum gap | Constructed size | Span of construction | Upper bound |
 | ---: | ---: | ---: | ---: | ---: |
 | 11 | 22 | 1,614 | 15,086 | 1,655 |
-| 12 | 24 | 2,734 | 27,334 | 3,150 |
+| 12 | 24 | 2,739 | 27,334 | 3,080 |
 
 The public sequence table lists exact values through index 8. Earlier work by vick33 gives the exact value 815 at index 9 and bounds of 1,017 and 1,022 at index 10. Our [gap-20 supplement](gap20-structure/README.md) shows that an improvement on the 1,017-point example would have to span 8,350 through 8,846 and include 163 specified sites after translation and possible reflection. That supplement uses the earlier search frontier. The results for gaps 22 and 24 start directly from the prime moduli. [OEIS definition and method](https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A399/A399821.seq) · [vick33's prior result](https://github.com/vick33/open-math-agents/blob/614c9a907bea6faea70a788498157c72b59d7300/handoffs/oeis-a402276/gap-twenty/refinement/README.md)
 
 ## Checking the constructions
 
-The [1,614 positions](lower/gap22-1614.txt) and [2,734 positions](lower/gap24-2734.txt) are the entire constructions. Run `python lower/verify.py` from this directory. It checks each successive gap and every prime up to the number of positions. A set of size k can occupy at most k different residues, so every larger prime automatically has a missing residue. The check uses only the Python standard library and takes less than a second on the machine used for this work.
+The [1,614 positions](lower/gap22-1614.txt) and [2,739 positions](lower/gap24-2739.txt) are the entire constructions. Run `python lower/verify.py` from this directory. It checks each successive gap and every prime up to the number of positions. A set of size k can occupy at most k different residues, so every larger prime automatically has a missing residue. The check uses only the Python standard library and takes less than a second on the machine used for this work.
 
-For a second verification, each construction comes with a self-contained Lean 4.33.1 proof. The two theorems each assert the existence of a set of the stated size with the given gap bound and a missing residue at **every** prime. AXLE checked both sources with Mathlib and reported zero warnings, errors and failed declarations. The outputs name the three standard axioms (propositional extensionality, classical choice and quotient soundness). [Gap 22 Lean source](lower/gap22-1614-checked.lean) · [AXLE record](lower/gap22-1614-checked.json) · [Gap 24 Lean source](lower/gap24-2734-checked.lean) · [AXLE record](lower/gap24-2734-checked.json)
+For a second verification, each construction comes with a self-contained Lean 4.33.1 proof. The two theorems each assert the existence of a set of the stated size with the given gap bound and a missing residue at **every** prime. AXLE checked both sources with Mathlib and reported zero warnings, errors and failed declarations. The outputs name the three standard axioms (propositional extensionality, classical choice and quotient soundness). [Gap 22 Lean source](lower/gap22-1614-checked.lean) · [AXLE record](lower/gap22-1614-checked.json) · [Gap 24 Lean source](lower/gap24-2739-checked.lean) · [AXLE record](lower/gap24-2739-checked.json)
+
+The 2,739-point pattern was obtained by combining omitted residues from two constructions on the same interval. [Search inputs and reproduction](lower/search24/README.md)
 
 ## Why the upper search covers every pattern
 
@@ -30,14 +32,14 @@ Two C++17 implementations use this argument. [The first implementation](upper/cl
 
 ## Reproducing the upper bounds
 
-In a shell with a C++17 compiler, start in this directory. The first two tests exclude 1,656 sites at gap 22 and 3,151 sites at gap 24. The second implementation gives independent, weaker exclusions at 1,701 sites for gap 22 and 3,271 sites for gap 24. The [original run logs](upper/runs.txt) list the search counts.
+In a shell with a C++17 compiler, start in this directory. The first two tests exclude 1,656 sites at gap 22 and 3,081 sites at gap 24. The second implementation gives independent, weaker exclusions at 1,676 sites for gap 22 and 3,271 sites for gap 24. The [original run logs](upper/runs.txt) list the search counts.
 
 ```sh
 c++ -O3 -std=c++17 upper/cluster_bounds.cpp -o bounds
 c++ -O3 -std=c++17 upper/verify_upper.cpp -o verify_upper
 ./bounds exclude 22 401 1656 possible22.txt
-./bounds exclude 24 397 3151 possible24.txt
-./verify_upper 22 241 1701
+./bounds exclude 24 397 3081 possible24.txt
+./verify_upper 22 401 1676
 ./verify_upper 24 173 3271
 ```
 

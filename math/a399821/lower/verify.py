@@ -51,7 +51,7 @@ def check(gap, count, span):
 
 if __name__ == "__main__":
     check(22, 1614, 15086)
-    check(24, 2734, 27334)
+    check(24, 2739, 27334)
     small = list(primes_through(1361))
     if small[-2:] != [1327, 1361] or len(small) - 1 != 217:
         raise ValueError("small-prime barrier failed")
