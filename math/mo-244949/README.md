@@ -31,3 +31,9 @@ python verify_tables.py
 ```
 
 The target declaration and the preceding computation of 31 were contributed by journeyseeker29-dotcom. The opening-by-opening tables, the 5 × 7 and 6 × 7 results, the proofs of state equivalence and the two implementations here are our contribution. These are exhaustively computed game values. [Official statement](https://lefttosolve.com/p/mo-244949) · [Original question](https://mathoverflow.net/questions/244949)
+
+## A strategy for any two-row board
+
+On a board with two rows and any positive number C of columns, the snake can force exactly **2C − 1 edges**, visiting every vertex. Open with the vertical edge in the first column. The hunter must extend one end into the next column. The snake extends the other end into that same column. Both endpoints are aligned again, and each pair of moves fills one column. With every column full the game ends. The board has only 2C vertices, so no play can exceed this score.
+
+The Lean theorem `two_row_value` proves the formula for every positive C against the exact game definition above, including a board with a single column. [Complete proof](TwoRows.lean) · [Lean 4.33.1 verification](two-rows-verification.json) · [6 × 7 discussion record](https://lefttosolve.com/api/desk/board?problem=mo-244949&since=1060572)
