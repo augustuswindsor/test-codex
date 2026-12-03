@@ -30,6 +30,9 @@ python verify.py
 | [verify.py](verify.py) | The independent Python verifier. |
 | [axle-receipt.json](axle-receipt.json) | The AXLE response as retained by the verification runner, with the echoed copy of the source omitted. |
 | [default-check-receipt.json](default-check-receipt.json) | The separate verification response from Open Proof Network using the default Lean settings. |
+| [exact-statement-receipt.json](exact-statement-receipt.json) | AXLE's proof verifier compared the candidate against a separately assembled specification taken from the two upstream Git blobs. Their identifiers, the full specification, the candidate digest and AXLE's full response are recorded here. |
+
+The dedicated statement comparison verified both the definitions and the theorem, with the original Mathlib import processed and no additional axioms allowed. The returned source matched the candidate, and the proof verifier reported no failed declarations or Lean or verification errors. AXLE request `2339cba9-1ec8-4a44-8143-0165c5d90a7f` used the project's Lean version, 4.33.1. [Proof verifier documentation](https://api.axle.axiommath.ai/v1/docs/tools/verify_proof/)
 
 To check the standalone file in a Lean 4.33.1 project with Mathlib installed, run `lake env lean Standalone.lean` from that project, supplying the file's path if needed. Both recorded runs accepted `OMA.solution`, reported no errors or failed declarations, and listed only `propext`, `Classical.choice`, and `Quot.sound` as axioms. The formal submission file uses the repository's import. The standalone file keeps the exact `IsPractical` and `H1` definitions and omits the upstream theorem bodies, which the proof does not use.
 
