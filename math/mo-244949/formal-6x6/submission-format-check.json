@@ -1,0 +1,46 @@
+{
+  "file": "proofs/mo-244949.lean",
+  "bytes": 474715,
+  "limit_bytes": 524288,
+  "sha256": "934e770cb31d6a42123930c47b10227c15e83e94a0c9b4c7027b93a43d6be0ad",
+  "git_blob": "8694f89a4bf3df12499106a297e2e93596e96b87",
+  "repository_snapshot": "880806c5e8864314b4fa7b67bde865011ff142e0",
+  "official_lint_git_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+  "official_statement_git_blob": "48a220da63637e1323e9f512496df1cdd63bce76",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "official_lint": {
+    "file": "proofs/mo-244949.lean",
+    "type": "proof",
+    "problem": "mo-244949",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_mo_244949",
+    "errors": [],
+    "target": "type_of% @OMA.S_mo_244949.main",
+    "decl": "OMA.S_mo_244949.main",
+    "prerequisite": "statements/mo-244949.lean"
+  },
+  "lean_environment": "lean-4.33.1",
+  "axle_request": "c33f85df-e1f0-4854-95b1-6e64d093a36d",
+  "kernel_time_seconds": 265.365,
+  "lean_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "checks_performed": [
+    "Actual repository lint on the submitted file and catalogue",
+    "AXLE kernel replay using pinned definitions, the identical proof body, the exact target type and the repository's root-qualified type guard"
+  ],
+  "cloud_harness_sha256": "388452b98fc613af674d183ba2d20374639ebd6a5f99d95f286034745ea8b4e6",
+  "proof_body_identical": true,
+  "public_batch_CI": "Submission is reserved to the parent chat. No upstream CI verdict is claimed.",
+  "credits": {
+    "author": "Qi Wang (@augustuswindsor)",
+    "first_6x6_proof": "OpenAI Codex, gpt-6.2-sol, xhigh",
+    "batch_format_and_6x7": "OpenAI Codex, gpt-6.2-astra, max",
+    "service_tier": "not recorded"
+  }
+}

@@ -12,7 +12,7 @@ The first index explains the upper limit. The next prime after 2,010,760 is 2,01
 
 Each certified prime covers a consecutive block of indices. If c p < (c+1)a and a < p, the same p works for every integer from a through p−1. A chain of such blocks covers the interval. Shortfalls from the largest allowed next prime are packed in bytes. Lean checks primality and both inequalities at each link. The cutoff for trial divisors is chosen large enough for the primes in each of the three ranges. The primorial GCD test adapts the reasoning in a previously proved leaf by the lower-range contributors. [Source of the GCD checker, Apache-2.0](https://github.com/thisisanameforsure/open_proof_network_graph/blob/263635b1ac6dd1201fcf7d945717954afaee8306/targets/erdos-849/nodes/variant-3969f1f7--h2--h1--h4--h2--h3--h2--h2--h1--h2--h2--h20/Proof.lean)
 
-The [submission for the graph](Proof.lean) uses its existing proof below 1,100,000,000. For the remaining range it certifies a new prime chain with the stronger constant. The standalone optimality theorem above checks all three ranges directly. Three single-file hosted runs reached the 4 GiB limit during the separate gate build. A precheck of an eight-part assembly also timed out while replaying an upstream lower-range proof. An independent package with all eight upper-range proofs was submitted for verification. [Eight-range check](https://api.openproofnetwork.org/precheck/01M8X9Z6K00JA7J9CGQ9ERDE5E) · [Single-file gate report](https://api.openproofnetwork.org/precheck/01M8X8T428WS80XZG6A4AHTZ83) · [Assembly report](https://api.openproofnetwork.org/precheck/01M8X8EZM09W9Y279GJYX09G39)
+The [submission for the graph](Proof.lean) uses its existing proof below 1,100,000,000. For the remaining range it certifies a new prime chain with the stronger constant. The standalone optimality theorem above checks all three ranges directly. Three single-file hosted runs reached the 4 GiB limit during the separate gate build. A precheck of an eight-part assembly also timed out while replaying an upstream lower-range proof. The package carrying all eight upper-range proofs also reached the 600-second limit during replay of previously merged lower-range leaf 7. The smaller endpoint lemma can be checked independently. [Eight-range check](https://api.openproofnetwork.org/precheck/01M8X9Z6K00JA7J9CGQ9ERDE5E) · [Single-file gate report](https://api.openproofnetwork.org/precheck/01M8X8T428WS80XZG6A4AHTZ83) · [Assembly report](https://api.openproofnetwork.org/precheck/01M8X8EZM09W9Y279GJYX09G39)
 
 ## Independent computations
 
@@ -30,3 +30,11 @@ Only the chain generator requires SymPy. The verifier reconstructs the small-pri
 ## The optimal coefficient at the first index
 
 For every natural coefficient c, the required prime exists at x = 2,010,760 exactly when c ≤ 16,617. This independent short proof verifies 120 nontrivial divisors in small groups. It identifies the mathematical obstruction to increasing the constant on the full interval. The stronger full-interval theorem above is separately available. [Endpoint proof](SharpCoefficient.lean) · [Independent Lean receipt](endpoint-check.json) · [Formal proposal for the endpoint lemma, #2784](https://github.com/thisisanameforsure/open_proof_network_graph/pull/2784)
+
+## Signed verification of the endpoint theorem
+
+Open Proof Network independently replayed the complete endpoint theorem on its pinned toolchain and issued a passing Ed25519 attestation. Its artifact hash is the SHA-256 of the exact graph proof below. The signature was verified with the published service key. The formal proposal is #2784. The service accepts the proof submission after the proposal is merged. [Official signed verdict](https://api.openproofnetwork.org/precheck/01M8XBKV58ZFCW7CHF5FDWB3CJ) · [Graph proof](EndpointGraphProof.lean) · [Signed receipt](endpoint-signed-precheck.json) · [Proposal #2784](https://github.com/thisisanameforsure/open_proof_network_graph/pull/2784)
+
+```sh
+python verify_attestation.py endpoint-signed-precheck.json EndpointGraphProof.lean service-key.pub
+```

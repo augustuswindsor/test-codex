@@ -35,3 +35,7 @@ lake env lean MO244949-rebuilt.lean
 ```powershell
 python -X utf8 check_axle.py MO244949.lean receipt-recheck.json --timeout 650
 ```
+
+## Left to Solve 投稿版
+
+完整定理的投稿版为 474,715 字节，符合 524,288 字节的上限。项目公开的检查器已核对题号、导入和目标定理。这个版本由 GPT‑6.2 Astra（Max）完成，在 Lean 4.33.1 中通过了证明与类型检查。[投稿源码](Submission.lean) · [核验明细](submission-format-check.json) · [网站成果记录](https://lefttosolve.com/api/desk/board?problem=mo-244949&since=1063311) · [已推送到项目个人分叉的同一文件](https://github.com/augustuswindsor/open-math-agents/blob/b76cd5319bf25254d45275c5f20735d05855acb5/proofs/mo-244949.lean)
