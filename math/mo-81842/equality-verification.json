@@ -1,0 +1,42 @@
+{
+  "http_status": 200,
+  "source_sha256": "b1854b665936dd6b5dc1aab4d4dd508ae936a165545ab6ad9833d9d1f01ca8a9",
+  "matches_source_ignoring_trailing_whitespace": true,
+  "reply": {
+    "content": "import Mathlib\n\nnamespace Damping\nopen MeasureTheory\n\nprivate theorem integral_equal {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}\n    {f g : Ω → ℝ} (hf : Integrable f μ) (hg : Integrable g μ) (hle : f ≤ᵐ[μ] g) :\n    (∫ x, f x ∂μ) = (∫ x, g x ∂μ) ↔ f =ᵐ[μ] g := by\n  constructor\n  · intro h\n    have hpos : 0 ≤ᵐ[μ] (g - f) := by\n      filter_upwards [hle] with x hx\n      exact sub_nonneg.mpr hx\n    have hzero : (∫ x, (g-f) x ∂μ) = 0 := by\n      change (∫ x, g x - f x ∂μ) = 0\n      rw [integral_sub hg hf, h, sub_self]\n    have hpoint := (integral_eq_zero_iff_of_nonneg_ae hpos (hg.sub hf)).mp hzero\n    filter_upwards [hpoint] with x hx\n    change g x - f x = 0 at hx\n    exact (sub_eq_zero.mp hx).symm\n  · exact integral_congr_ae\n\nprivate theorem weight_eq (a b w : ℝ) :\n    Real.exp (-a)*w = Real.exp (-b)*w ↔ w=0 ∨ a=b := by\n  constructor\n  · intro h\n    have hprod : (Real.exp (-a) - Real.exp (-b)) * w = 0 := by\n      rw [sub_mul, h, sub_self]\n    rcases mul_eq_zero.mp hprod with e | e\n    · exact Or.inr (neg_inj.mp (Real.exp_injective (sub_eq_zero.mp e)))\n    · exact Or.inl e\n  · rintro (rfl | rfl) <;> simp\n\n/-- Both equality cases, without requiring the weight to be positive everywhere. -/\ntheorem equality_cases {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω)\n    (t : ℝ) (a w : Ω → ℝ) (ha : ∀ᵐ x ∂μ, 0 ≤ a x ∧ a x ≤ t ∧ 0 ≤ w x)\n    (hw : Integrable w μ) (hd : Integrable (fun x => Real.exp (-a x)*w x) μ) :\n    ((Real.exp (-t)*(∫ x,w x ∂μ) = (∫ x, Real.exp (-a x)*w x ∂μ)) ↔\n      ∀ᵐ x ∂μ, w x=0 ∨ a x=t) ∧\n    (((∫ x, Real.exp (-a x)*w x ∂μ) = (∫ x,w x ∂μ)) ↔\n      ∀ᵐ x ∂μ, w x=0 ∨ a x=0) := by\n  have lower : (fun x => Real.exp (-t)*w x) ≤ᵐ[μ] (fun x => Real.exp (-a x)*w x) := by\n    filter_upwards [ha] with x hx\n    exact mul_le_mul_of_nonneg_right (Real.exp_le_exp.mpr (neg_le_neg hx.2.1)) hx.2.2\n  have upper : (fun x => Real.exp (-a x)*w x) ≤ᵐ[μ] w := by\n    filter_upwards [ha] with x hx\n    simpa using mul_le_mul_of_nonneg_right (Real.exp_le_one_iff.mpr (neg_nonpos.mpr hx.1)) hx.2.2\n  constructor\n  · rw [← integral_const_mul, integral_equal (hw.const_mul _) hd lower]\n    constructor\n    · intro h\n      filter_upwards [h] with x hx\n      exact ((weight_eq t (a x) (w x)).mp hx).imp_right Eq.symm\n    · intro h\n      filter_upwards [h] with x hx\n      exact (weight_eq t (a x) (w x)).mpr (hx.imp_right Eq.symm)\n  · rw [integral_equal hd hw upper]\n    constructor\n    · intro h\n      filter_upwards [h] with x hx\n      apply (weight_eq (a x) 0 (w x)).mp\n      simpa using hx\n    · intro h\n      filter_upwards [h] with x hx\n      simpa using (weight_eq (a x) 0 (w x)).mpr hx\n\n#print axioms equality_cases\n\nend Damping\n",
+    "failed_declarations": [],
+    "lean_messages": {
+      "errors": [],
+      "infos": [
+        "-:67:0-67:6: info: 'Damping.equality_cases' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      ],
+      "warnings": []
+    },
+    "okay": true,
+    "timings": {
+      "parse_ms": 303,
+      "total_ms": 305
+    },
+    "tool_messages": {
+      "errors": [],
+      "infos": [],
+      "warnings": []
+    },
+    "info": {
+      "request_id": "9d18de03-6395-4955-b2fa-153a56b4825a",
+      "environment": "lean-4.33.1",
+      "total_request_time_ms": 387,
+      "queue_time_ms": 4,
+      "execution_time_ms": 383,
+      "cached_response": false,
+      "_executor_commit_sha": "2b46c58b63817521af3df0053230341cdb549958",
+      "_executor_docker_image_id": "sha256:31c1fe26e15c5ae670bbce162ae3d54cbe198fcfdca53626b8944ff5fbcae8e4",
+      "_executor_artifact_sha256": "2e1642ce8b9139422d491c33722f87d155a615548c0c64511e78787f4db67142",
+      "environment_wait_time_us": 7,
+      "environment_total_time_us": 378745,
+      "environment_pool_size": 64,
+      "_predicted_warmness": "warm",
+      "_actual_env_warm_state": "warm"
+    }
+  }
+}

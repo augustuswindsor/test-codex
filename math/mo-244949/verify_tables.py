@@ -4,7 +4,7 @@ import csv
 import re
 
 base = Path(__file__).resolve().parent
-for label in ('6x6', '5x7'):
+for label in ('6x6', '5x7', '6x7'):
     verdicts = {}
     for line in (base/f'thresholds-{label}.txt').read_text().splitlines():
         if line.startswith('threshold='):
