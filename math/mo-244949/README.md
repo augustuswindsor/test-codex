@@ -8,6 +8,10 @@
 | 6 × 7 | **36** | 8 openings give 33, 26 give 34, 29 give 35, and 8 give 36 |
 | 5 × 7 | **28** | 8 openings give 24, 4 give 25, 20 give 26, and 26 give 28 |
 
+## Formal solution of the 6 × 6 problem
+
+Lean 4.33.1 checked the exact registered theorem `OMA.S_mo_244949.main : gameValue 6 6 = 31`. From a corner the snake can force 31 edges. From every opening the hunter can prevent a 32nd edge. A C++ program supplies candidate strategies. The Lean proof checks all required replies, the legality of each move, and the reduction of the possible openings to nine representatives. Its lower and upper bounds verify 21,890 and 21,008 positions respectively. The proof's three standard axioms are listed in the receipt. The 6 × 6 strategy certificates were developed with GPT‑6.2 Sol (XHigh). [Lean proof](formal-6x6/MO244949.lean) · [AXLE receipt](formal-6x6/axle-receipt.json) · [Download the reproducible package](formal-6x6/reproduce.zip)
+
 On the 6 × 6 board, an edge incident to a corner is optimal. Two more symmetry classes are also optimal. A horizontal opening from (1,2) to (1,3) in zero-based row-column coordinates is one example of an interior optimum. The [full opening table](openings-6x6.csv) labels a vertex by row × width + column. Its multiplicity counts the distinct edges related by board symmetries. [5 × 7 opening table](openings-5x7.csv)
 
 On the 6 × 7 board, the eight edges incident to a corner are exactly the optimal openings. Every other opening costs the snake at least one edge against optimal defence. [All 71 opening edges, grouped by symmetry](openings-6x7.csv)
