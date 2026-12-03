@@ -1,0 +1,164 @@
+{
+  "artifact_hash": null,
+  "automation": {
+    "framework": "OpenAI Codex",
+    "method": "agent",
+    "models": [
+      "gpt-6.2-sol",
+      "gpt-6.2-astra"
+    ],
+    "tool_setup": "Qi Wang (@augustuswindsor) used OpenAI Codex. GPT-6.2 Sol developed the explicit odd-cycle construction, counting argument, and Lean formalization. GPT-6.2 Astra reviewed the theorem and its remaining hypothesis, checked the verification receipts, and completed the official submission."
+  },
+  "carried_by": null,
+  "diagnostic": null,
+  "first_failing_step": null,
+  "footprint": {
+    "nodes": []
+  },
+  "gate_spec_hash": "4f8afcec486274581b9e0a3bfc2e9097f669f240e98a44231f5ccb0e918dbb6d",
+  "graph_commit": "1a2e4048ef95a9ea627c30a4231475f0105032ff",
+  "graph_id": "erdos-883",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "merge_commit": "1a2e4048ef95a9ea627c30a4231475f0105032ff",
+  "model_and_tooling": "gpt-6.2-sol and gpt-6.2-astra OpenAI Codex",
+  "network_commit": "029533477f5ee7027443934bd2b0cf9609a3f947",
+  "node_id": "erdos-883--h1--h1--h1--h1",
+  "precheck_attestation": {
+    "hash": "d72181c09f69a78eaff6cd79e3fd08db07de72414c13dce4b3d64f97facfa08b",
+    "signature_kind": "service"
+  },
+  "review": {
+    "kind": "intermediate",
+    "reference": null,
+    "reviewer": null
+  },
+  "runner": "hosted",
+  "schema": "attestation/v8",
+  "signature": {
+    "key_id": "SHA256:XOd3xiS7BYG+uqfTlo5j3uEH96wPy5SCfmBWEsAKZLI",
+    "kind": "gate",
+    "timestamp": "2026-12-03T07:50:13Z",
+    "value": "-----BEGIN SSH SIGNATURE-----\nU1NIU0lHAAAAAQAAADMAAAALc3NoLWVkMjU1MTkAAAAg/0CrS22AvUGT9mSnPoKDoPcVUP\niyEO8YoRslzDQ33+kAAAAPb3BuLWF0dGVzdGF0aW9uAAAAAAAAAAZzaGE1MTIAAABTAAAA\nC3NzaC1lZDI1NTE5AAAAQPiUXY1QrrUXyzsNVxjZR41YmkRjg8YBm+zxeLdaNHNA55nUX9\nFUExIN61Da/X4VgssODkJ8K+xTJCnleGeSDQk=\n-----END SSH SIGNATURE-----\n"
+  },
+  "statement_hash": "f1fd231a0d105aaf14c70d333680f3c0020701427de4f971d6647c2d6ea44f17",
+  "steps": [
+    {
+      "diagnostic": {
+        "code": "mathlib-pinned",
+        "details": {
+          "mathlib_sha": "0df444a360eaa60ab8c11dca51a86af692955474",
+          "packages": 8
+        },
+        "message": "Mathlib 0df444a360ea resolved from the pinned checkout"
+      },
+      "name": "toolchain",
+      "result": "pass",
+      "step": 1
+    },
+    {
+      "diagnostic": {
+        "code": "partial-submission",
+        "details": {
+          "path": "attempts/20261203T063856Z-augustuswindsor-partial.lean"
+        },
+        "message": "a partial proof: attempts/20261203T063856Z-augustuswindsor-partial.lean (D-12 #5)"
+      },
+      "name": "paths",
+      "result": "pass",
+      "step": 2
+    },
+    {
+      "diagnostic": {
+        "code": "artifact-reduction",
+        "details": {
+          "holes": [
+            "h_missing_backbone"
+          ],
+          "kind": "partial"
+        },
+        "message": "partial: erdos_883__h1__h1__h1__h1 declares ∀ (k : ℕ),\n  3 ≤ k →\n    ∀ A ⊆ Finset.Icc 1 (6 * k + 1),\n      4 * k < A.card →\n        ∀ (l : ℕ),\n          Odd l →\n            5 ≤ l →\n              l ≤ 2 * k + 1 →\n                ∃ f,\n                  Function.Injective f ∧\n                    (∀ (i : Fin l), f i ∈ A) ∧ ∀ (i j : Fin l), (SimpleGraph.cycleGraph l).Adj i j → (f i).Coprime (f j); 1 hole(s)"
+      },
+      "name": "kernel-replay",
+      "result": "pass",
+      "step": 4
+    },
+    {
+      "diagnostic": null,
+      "name": "axioms",
+      "result": "pass",
+      "step": 5
+    },
+    {
+      "diagnostic": {
+        "code": "hazards-derived-statement",
+        "details": {
+          "acknowledged": [],
+          "checkers": [
+            "auto-implicit",
+            "div-zero",
+            "int-trunc",
+            "junk-value",
+            "nat-sub",
+            "off-by-one-range",
+            "unused-binder"
+          ],
+          "findings": [
+            {
+              "checker": "off-by-one-range",
+              "location": "3 ≤ k",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "5 ≤ l",
+              "message": "comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+            },
+            {
+              "checker": "off-by-one-range",
+              "location": "Finset.Icc 1 (6 * k + 1)",
+              "message": "Finset.Icc with a literal-adjusted bound: check whether the endpoint is included"
+            }
+          ],
+          "origin": "compiler-derived"
+        },
+        "message": "3 hazard finding(s) on a statement the gate derived from a merged assembly, recorded and not refused; first: off-by-one-range at 3 ≤ k: comparison against an explicit literal: check whether the boundary is inclusive or exclusive"
+      },
+      "name": "hazards",
+      "result": "pass",
+      "step": 6
+    },
+    {
+      "diagnostic": {
+        "code": "hole-witnesses",
+        "details": {
+          "witnesses": [
+            {
+              "hole": "h_missing_backbone",
+              "path": "attempts/20261203T063856Z-augustuswindsor-partial.1.witness",
+              "sha256": "02e1c1e3df0dec764a56afb4dfd7841abda8c0c63ee287c98990b324ce0a2045"
+            }
+          ]
+        },
+        "message": "1 of 1 hole(s) carry a witness, each checked as step 7 checks a node's (F07-R23)"
+      },
+      "name": "witness",
+      "result": "pass",
+      "step": 7
+    },
+    {
+      "diagnostic": null,
+      "name": "deps",
+      "result": "pass",
+      "step": 8
+    }
+  ],
+  "submitter": "augustuswindsor",
+  "toolchain_hash": "f54d0bc916bf76a7fae460ce9d078ccd1f74aeb4fd12c4b6546bca28b6aa1c63",
+  "tooling": {
+    "harness": "OpenAI Codex",
+    "model": "gpt-6.2-sol and gpt-6.2-astra"
+  },
+  "trust_base": "kernel",
+  "verdict": "pass"
+}
